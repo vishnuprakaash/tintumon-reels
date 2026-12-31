@@ -1,6 +1,6 @@
 import sys; from pathlib import Path
 H=Path(__file__).resolve().parent; sys.path.insert(0,str(H.parents[1]/'engine'))
-import rig, math; from still import shot; from rig import P,O
+import rig, math; from still import shot; from rig import P,O; from brand import NAME
 T=lambda x,y,s,g:f'<g transform="translate({x},{y}) scale({s})">{g}</g>'
 bg='<rect width="1080" height="1920" fill="#5B2A86"/><rect y="1180" width="1080" height="740" fill="#47206B"/>'+''.join(f'<circle cx="{(i*211)%1080}" cy="{(i*347)%1900}" r="{26+(i*7)%30}" fill="#fff" opacity=".05"/>' for i in range(26))
 tx=lambda x,y,s,f,q,r=0,sw=26:f'<text transform="translate({x},{y}) rotate({r})" font-size="{s}" font-weight="800" text-anchor="middle" fill="{f}" stroke="#1C100C" stroke-width="{sw}" paint-order="stroke">{q}</text>'
@@ -13,5 +13,5 @@ g+=T(765,2170,1.2,tk)
 g+=tx(540,410,138,'#FFE14D','OTP തരില്ല!',-3,30)
 g+='<g transform="translate(540,560) rotate(-3)"><rect x="-390" y="-66" width="780" height="112" rx="24" fill="#fff" stroke="#1C100C" stroke-width="10"/><text y="14" font-size="66" font-weight="800" text-anchor="middle" fill="#B3261E">അച്ഛൻ ചോദിച്ചാലും!</text></g>'
 g+='<g transform="translate(880,770) rotate(9)"><circle r="118" fill="#E5322D" stroke="#1C100C" stroke-width="10"/><text y="4" font-size="74" font-weight="800" text-anchor="middle" fill="#fff">4719</text><text y="68" font-size="60" font-weight="800" text-anchor="middle" fill="#FFE14D">???</text></g>'
-g+=tx(540,1760,46,'#fff','ടിന്റുമോൻ',0,10)
+g+=tx(540,1760,46,'#fff',NAME,0,10)
 shot([g],['0 0 1080 1920']); import shutil; shutil.copy('/tmp/reel/still0.png',H/'cover.png')

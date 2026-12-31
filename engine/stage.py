@@ -6,6 +6,7 @@ from concurrent.futures import ProcessPoolExecutor
 import rig
 from rig import ease, lerp, P, O
 from still import EXE, page_html
+from brand import NAME
 SR=24000; FPS=30; TMP=Path('/tmp/reel')
 T=lambda x,y,s,g,r=0:f'<g transform="translate({x:.1f},{y:.1f}) rotate({r:.2f}) scale({s})">{g}</g>'
 R=lambda a,b,t:ease((t-a)/(b-a))
@@ -64,7 +65,7 @@ def caption(cap,t,y=1560):
             k=.86+.14*min(1,(t-a)/.1); fs=min(78,78*19.5/len(q))
             return f'<g transform="translate(540,{y}) scale({k:.3f})"><text font-size="{fs:.1f}" font-weight="800" text-anchor="middle" fill="{COL[w]}" stroke="#1C100C" stroke-width="20" paint-order="stroke">{q}</text></g>'
     return ''
-WATERMARK='<text x="48" y="236" font-size="46" font-weight="700" fill="#fff" stroke="#2A1914" stroke-width="9" paint-order="stroke" opacity=".85">ടിന്റുമോൻ</text>'
+WATERMARK=f'<text x="48" y="236" font-size="46" font-weight="700" fill="#fff" stroke="#2A1914" stroke-width="9" paint-order="stroke" opacity=".85">{NAME}</text>'
 def view(CAM,END,t):
     """CAM: [start,(cx,cy,w) from,(cx,cy,w) to, speed, shake]"""
     k=max(i for i,c in enumerate(CAM) if t>=c[0]); a=CAM[k]; b=CAM[k+1][0] if k+1<len(CAM) else END

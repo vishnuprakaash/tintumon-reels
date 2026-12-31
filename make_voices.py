@@ -11,7 +11,7 @@ only = [x for x in os.environ.get("ONLY", "").split(",") if x]
 key = os.environ.get("GEMINI_API_KEY", "").strip()
 if not key: sys.exit("GEMINI_API_KEY secret is missing in this repository")
 c = genai.Client(api_key=key, http_options=types.HttpOptions(api_version="v1beta", timeout=30_000, retry_options=types.HttpRetryOptions(attempts=1)))
-MODELS = ["gemini-3.8-flash-lite-tts"]   # 3 requests a minute on the free tier; the 3.1 preview ignores acting directions; dead = set()
+MODELS = ["gemini-3.8-flash-lite-tts"]; dead = set()   # 3 requests a minute on the free tier; the 3.1 preview ignores acting directions
 def decode(d):
     if isinstance(d, str): d = base64.b64decode(d)
     if d[:4] == b"RIFF": a, sr = sf.read(io.BytesIO(d), dtype="float32"); return (a.mean(1) if a.ndim > 1 else a), sr
