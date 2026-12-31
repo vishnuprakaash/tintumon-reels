@@ -11,7 +11,7 @@ only = [x for x in os.environ.get("ONLY", "").split(",") if x]
 key = os.environ.get("GEMINI_API_KEY", "").strip()
 if not key: sys.exit("GEMINI_API_KEY secret is missing in this repository")
 c = genai.Client(api_key=key, http_options=types.HttpOptions(api_version="v1beta", timeout=30_000, retry_options=types.HttpRetryOptions(attempts=1)))
-MODELS = ["gemini-3.8-flash-lite-tts", "gemini-3.1-flash-tts-preview"]; dead = set()
+MODELS = ["gemini-3.8-flash-lite-tts"]   # 3 requests a minute on the free tier; the 3.1 preview ignores acting directions; dead = set()
 def decode(d):
     if isinstance(d, str): d = base64.b64decode(d)
     if d[:4] == b"RIFF": a, sr = sf.read(io.BytesIO(d), dtype="float32"); return (a.mean(1) if a.ndim > 1 else a), sr
@@ -24,13 +24,13 @@ bad = []
 def one(job):
     i, who, style, text = job; f = OUT / f"{i}.wav"; voice, base = req["cast"][who]
     for m in MODELS:
-        for k in range(2):
+        for k in range(4):
             if m in dead: break
             try: a, sr = say(m, text, voice, f"{base} {style}"); sf.write(f, a, sr); print(i, who, m, round(len(a) / sr, 2), "s", flush=True); return
             except Exception as e:
                 print("failed", i, m, str(e)[:250], flush=True)
                 if "PerDay" in str(e) or "404" in str(e): dead.add(m)
-                else: time.sleep(12 if "429" in str(e) else 2)
+                else: time.sleep(31 if "429" in str(e) else 2)
     bad.append(i)
 from concurrent.futures import ThreadPoolExecutor
 with ThreadPoolExecutor(3) as ex: list(ex.map(one, [j for j in req["lines"] if (j[0] in only if only else not (OUT / f"{j[0]}.wav").exists())]))
