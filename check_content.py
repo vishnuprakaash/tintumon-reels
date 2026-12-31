@@ -10,7 +10,7 @@ order = list(cands); random.shuffle(order); names = {f"Script {i+1}": n for i, n
 p = "You are a strict comedy editor for Malayalam Instagram Reels made for families in Kerala. Judge each script below by this standard. Be harsh: 7 is good, 9 is rare. Name any known joke it resembles.\n\n" + Path("CONTENT_CHECK.md").read_text(encoding="utf-8").split("## 3.")[0]
 p += "\n\n" + "\n\n".join(f"### {k}\n{cands[n]}" for k, n in names.items())
 p += "\n\nReturn a JSON list, one item per script: {script, gates_failed: [text], scores: {" + ", ".join(W) + "}, resembles: text or null, malayalam_fixes: [{line, better}], weakest: text, improve: text}"
-c = genai.Client(api_key=os.environ["GEMINI_API_KEY"].strip(), http_options=types.HttpOptions(timeout=120_000))
+c = genai.Client(api_key=os.environ["GEMINI_API_KEY"].strip(), http_options=types.HttpOptions(api_version='v1beta', timeout=120_000))
 for m in ("gemini-flash-lite-latest", "gemini-3-flash-preview"):   # not the daily reel's first-choice model
     try: out = json.loads(c.models.generate_content(model=m, contents=p, config=types.GenerateContentConfig(response_mime_type="application/json", temperature=.2)).text); break
     except Exception as e: print("failed", m, str(e)[:250])

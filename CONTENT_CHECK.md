@@ -5,8 +5,9 @@
 2. Family friendly: no adult content; no mocking religion, caste, gender, disability or body.
 3. Someone who has never heard of Tintumon understands it with no explanation.
 4. Tintumon drives the story and says the last, funniest line.
-5. Every step is logical: people know what they know, and objects and places make sense.
-6. 30 to 60 seconds, everyday spoken Malayalam, no greeting, no "like/share" ask.
+5. Tintumon obeys or repeats an adult's exact words and that adult gets caught; he stays clever, never foolish.
+6. Every step is logical: people know what they know, and objects and places make sense.
+7. 30 to 60 seconds, everyday spoken Malayalam, no greeting, no "like/share" ask.
 
 ## 2. Scores, 1 to 10 (weight)
 | What | Weight | 9-10 looks like |
