@@ -1,0 +1,11 @@
+from scene import *; from sound import *
+m=Mix(END); m.voices(K,{"06":1.1,"09":1.1}); m.music([(BELL-.05,S['03']-.1),(S['08']-.2,S['11']+.1),(LAST-.1,E['11']+.05)],END-1.0)
+for c in(C['01'][3][0]-.05,S['05']-.07,S['07']-.07,S['11']-.1): m.f(whoosh(),c-.12,.2)
+m.f(popx(700),GIVE,.3); m.f(chime(784),BELL,.32); m.f(chime(622,1.3),BELL+.36,.32)
+for j in range(5): m.f(step(),DIN+j*.14,.5)
+m.f(chime(1568,.5),SMS,.16); m.f(chime(2093,.5),SMS+.09,.14); m.f(thud(),S['06']-.04,1); m.f(boing(),C['07'][2][0]-.08,.2)
+for a in(MAR,MAY): m.f(popx(420),a,.35); m.f(buzz(),a+.5,.2)
+for j in range(8): m.f(step(),MIN+.1+j*.15,.35)
+m.f(thud(),S['09']-.08,1.5); m.f(noise(.6,80,500,lambda u:np.exp(-u*3)),S['09']-.05,.7)
+for j in range(4): m.f(tick(1900 if j%2==0 else 1450),TICK+j*.4,.6)
+m.sting(E['11']+.12); m.save()

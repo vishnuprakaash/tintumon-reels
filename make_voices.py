@@ -10,7 +10,7 @@ req = json.load(open(R / "voices.json", encoding="utf-8"))
 only = [x for x in os.environ.get("ONLY", "").split(",") if x]
 key = os.environ.get("GEMINI_API_KEY", "").strip()
 if not key: sys.exit("GEMINI_API_KEY secret is missing in this repository")
-c = genai.Client(api_key=key, http_options=types.HttpOptions(api_version="v1beta", timeout=60_000))
+c = genai.Client(api_key=key, http_options=types.HttpOptions(api_version="v1beta", timeout=30_000))
 MODELS = ["gemini-3.8-flash-lite-tts", "gemini-3.1-flash-tts-preview"]; dead = set()
 def decode(d):
     if isinstance(d, str): d = base64.b64decode(d)
@@ -21,17 +21,17 @@ def say(m, text, voice, style):
         response_format={"type": "audio"}, generation_config={"speech_config": [{"voice": voice}]})
     o = it.output_audio; return decode(o.data if hasattr(o, "data") else o["data"])
 bad = []
-for i, who, style, text in req["lines"]:
-    f = OUT / f"{i}.wav"
-    if (only and i not in only) or (not only and f.exists()): continue
-    voice, base = req["cast"][who]; done = False
+def one(job):
+    i, who, style, text = job; f = OUT / f"{i}.wav"; voice, base = req["cast"][who]
     for m in MODELS:
         for k in range(2):
-            if done or m in dead: break
-            try: a, sr = say(m, text, voice, f"{base} {style}"); sf.write(f, a, sr); print(i, who, m, round(len(a) / sr, 2), "s", flush=True); done = True
+            if m in dead: break
+            try: a, sr = say(m, text, voice, f"{base} {style}"); sf.write(f, a, sr); print(i, who, m, round(len(a) / sr, 2), "s", flush=True); return
             except Exception as e:
                 print("failed", i, m, str(e)[:250], flush=True)
                 if "PerDay" in str(e) or "404" in str(e): dead.add(m)
-                else: time.sleep(20)
-    if not done: bad.append(i)
+                else: time.sleep(12 if "429" in str(e) else 2)
+    bad.append(i)
+from concurrent.futures import ThreadPoolExecutor
+with ThreadPoolExecutor(3) as ex: list(ex.map(one, [j for j in req["lines"] if (j[0] in only if only else not (OUT / f"{j[0]}.wav").exists())]))
 if bad: sys.exit(f"missing lines: {bad}")
