@@ -1,0 +1,130 @@
+{
+ "judge": "gemini-flash-lite-latest",
+ "results": [
+  {
+   "script": "otp",
+   "gates_failed": [],
+   "scores": {
+    "hook": 9,
+    "relatable": 9,
+    "laughs": 9,
+    "punchline": 9,
+    "shareable": 10,
+    "talk_starter": 9,
+    "fresh": 8,
+    "visual": 9
+   },
+   "resembles": "OTP / Husband forgetting wife's birthday trope combined with Tintumon cleverness",
+   "malayalam_fixes": [
+    {
+     "line": "തട്ടിപ്പുകാരും അങ്ങനെയാ പറയാറ്!",
+     "better": "തട്ടിപ്പുകാരും ഇത്തന്നെയാ പറയാറ്!"
+    }
+   ],
+   "weakest": "The delivery man's prompt response needs tight comedic timing.",
+   "improve": "Ensure the mother's glare from behind the father gets its own beat before she speaks.",
+   "total": 9.08,
+   "pass": true
+  },
+  {
+   "script": "laddu",
+   "gates_failed": [],
+   "scores": {
+    "hook": 9,
+    "relatable": 10,
+    "laughs": 8,
+    "punchline": 9,
+    "shareable": 10,
+    "talk_starter": 9,
+    "fresh": 7,
+    "visual": 9
+   },
+   "resembles": "Traditional Malayali guest-manners satire (വേണ്ടെന്ന് പറയുന്ന മര്യാദ)",
+   "malayalam_fixes": [
+    {
+     "line": "ആന്റീ! ഒരു വട്ടം കൂടി ചോദിക്ക്!",
+     "better": "ആന്റീ, ഒന്ന് കൂടി ചോദിക്ക്!"
+    }
+   ],
+   "weakest": "Dundumol's dialogues could be punchier.",
+   "improve": "Enhance the counter on screen to show the exact psychological pain of the mother in real-time.",
+   "total": 9.0,
+   "pass": true
+  },
+  {
+   "script": "school-walk",
+   "gates_failed": [],
+   "scores": {
+    "hook": 8,
+    "relatable": 9,
+    "laughs": 8,
+    "punchline": 8,
+    "shareable": 9,
+    "talk_starter": 8,
+    "fresh": 6,
+    "visual": 8
+   },
+   "resembles": "Classic exaggeration of childhood commute by parents",
+   "malayalam_fixes": [
+    {
+     "line": "അത്... അന്ന് വഴി കുറച്ച് വളഞ്ഞതായിരുന്നു!",
+     "better": "അന്ന്... അന്ന് ആ വഴി അങ്ങനെയൊക്കെയാരുന്നു!"
+    }
+   ],
+   "weakest": "The escalation from 5 to 7 km and back is slightly predictable.",
+   "improve": "Add a quick visual gag of the father looking embarrassed when grandmother opens the curtain.",
+   "total": 8.15,
+   "pass": false
+  },
+  {
+   "script": "switch-off",
+   "scores": {
+    "hook": 8,
+    "relatable": 9,
+    "laughs": 7,
+    "punchline": 8,
+    "shareable": 9,
+    "talk_starter": 8,
+    "fresh": 6,
+    "visual": 8
+   },
+   "resembles": "Classic 'rules apply to you, not me' parent-child hypocrisy joke",
+   "gates_failed": [],
+   "malayalam_fixes": [
+    {
+     "line": "കളി ആവശ്യമുള്ളതാ!",
+     "better": "കളിയൊക്കെ അത്യാവശ്യമുള്ളതാടാ!"
+    }
+   ],
+   "weakest": "The transition to the cricket match feels slightly standard.",
+   "improve": "Make the father's hypocrisy hit harder by having him justify why TV is useless for kids specifically.",
+   "total": 8.0,
+   "pass": false
+  },
+  {
+   "script": "five-minutes",
+   "gates_failed": [],
+   "scores": {
+    "hook": 7,
+    "relatable": 8,
+    "laughs": 6,
+    "punchline": 7,
+    "shareable": 8,
+    "talk_starter": 7,
+    "fresh": 5,
+    "visual": 7
+   },
+   "resembles": "Classic '5 minutes' mom/dad time perception joke",
+   "malayalam_fixes": [
+    {
+     "line": "അഞ്ച് മിനിറ്റ്... ഒരു മണിക്കൂർ കഴിഞ്ഞേ വരൂ!",
+     "better": "അഞ്ച് മിനിറ്റ്... ഒരു മണിക്കൂർ കഴിഞ്ഞാ വരുന്നത്!"
+    }
+   ],
+   "weakest": "The middle part feels a bit stretched with two separate flash examples.",
+   "improve": "Cut straight from father to teacher's punishment without lingering too long on the mother's mirror scene.",
+   "total": 7.0,
+   "pass": false
+  }
+ ]
+}
