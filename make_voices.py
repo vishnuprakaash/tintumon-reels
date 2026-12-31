@@ -1,0 +1,37 @@
+"""One Gemini TTS call per line (free tier). Never uses gemini-3.8-flash-tts, which the daily Pottum Podiyum reel needs."""
+import base64, io, json, os, sys, time
+from pathlib import Path
+import numpy as np, soundfile as sf
+from google import genai
+from google.genai import types
+R = Path("reels") / Path(os.environ["REEL"]).name
+OUT = R / "gemini"; OUT.mkdir(exist_ok=True)
+req = json.load(open(R / "voices.json", encoding="utf-8"))
+only = [x for x in os.environ.get("ONLY", "").split(",") if x]
+key = os.environ.get("GEMINI_API_KEY", "").strip()
+if not key: sys.exit("GEMINI_API_KEY secret is missing in this repository")
+c = genai.Client(api_key=key, http_options=types.HttpOptions(api_version="v1beta", timeout=60_000))
+MODELS = ["gemini-3.8-flash-lite-tts", "gemini-3.1-flash-tts-preview"]; dead = set()
+def decode(d):
+    if isinstance(d, str): d = base64.b64decode(d)
+    if d[:4] == b"RIFF": a, sr = sf.read(io.BytesIO(d), dtype="float32"); return (a.mean(1) if a.ndim > 1 else a), sr
+    return np.frombuffer(d, dtype=np.int16).astype("float32") / 32768, 24000
+def say(m, text, voice, style):
+    it = c.interactions.create(model=m, input=[{"type": "user_input", "content": [{"type": "text", "text": text, "annotations": [{"type": "speech_metadata", "style": style}]}]}],
+        response_format={"type": "audio"}, generation_config={"speech_config": [{"voice": voice}]})
+    o = it.output_audio; return decode(o.data if hasattr(o, "data") else o["data"])
+bad = []
+for i, who, style, text in req["lines"]:
+    f = OUT / f"{i}.wav"
+    if (only and i not in only) or (not only and f.exists()): continue
+    voice, base = req["cast"][who]; done = False
+    for m in MODELS:
+        for k in range(2):
+            if done or m in dead: break
+            try: a, sr = say(m, text, voice, f"{base} {style}"); sf.write(f, a, sr); print(i, who, m, round(len(a) / sr, 2), "s", flush=True); done = True
+            except Exception as e:
+                print("failed", i, m, str(e)[:250], flush=True)
+                if "PerDay" in str(e) or "404" in str(e): dead.add(m)
+                else: time.sleep(20)
+    if not done: bad.append(i)
+if bad: sys.exit(f"missing lines: {bad}")
