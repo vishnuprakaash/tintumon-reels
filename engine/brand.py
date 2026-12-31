@@ -1,2 +1,2 @@
-"""The one place to change the character name on screen (watermark and covers)."""
-NAME="ടിന്റുമോൻ"
+"""The one place to set the character and page name on screen (watermark and covers)."""
+NAME="കുഞ്ഞാപ്പി"
