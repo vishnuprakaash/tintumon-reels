@@ -2,7 +2,7 @@
 Start the daily scripts here, then add new ones so that at least 3 compete. Every idea is scored again on the day. Move an idea to the joke log once its reel is made.
 
 ## Passed
-### biriyani (Suppandi type): 21/25, viral 8.3. Uses only characters already drawn
+### biriyani (Suppandi type; parenthood, home): 21/25, viral 8.3. Uses only characters already drawn
 Home, afternoon. Father is about to nap on the sofa.
 Father: മോനേ, ഞാനൊന്ന് ഉറങ്ങട്ടെ. എന്ത് വന്നാലും എന്നെ വിളിക്കരുത്! എന്ത് വന്നാലും!
 (Father snores. The doorbell rings: a delivery man with a steaming box marked BIRIYANI.)
@@ -18,7 +18,7 @@ Kunjappi: അച്ഛാ! അച്ഛാ! എഴുന്നേൽക്ക്
 Father (leaps up): എന്താടാ? എന്താ വന്നത്?!
 Kunjappi (yawning): എനിക്ക്... ഉറക്കം വന്നു!
 
-### laddu (Tintumon type): 21/25, viral 8.2. Needs an aunt drawn (new design; show Vishnu). The friend is not needed
+### laddu (Tintumon type; childhood manners, a visit and home): 21/25, viral 8.2. Needs an aunt drawn (new design; show Vishnu). The friend is not needed
 At the door of an aunt's house. Mother whispers a rule.
 Mother: എന്ത് തന്നാലും രണ്ടു വട്ടം വേണ്ടെന്ന് പറയണം! മൂന്നാമത് ചോദിച്ചാലേ എടുക്കാവൂ! അതാണ് മര്യാദ!
 Aunt (plate of laddus): മോനേ, ലഡു എടുക്ക്!
@@ -32,6 +32,8 @@ Mother: കുറച്ച് എടുക്കെടാ!
 Kunjappi: വേണ്ട! അമ്മേ, ഇനി മൂന്നാമത് ചോദിക്കരുത്! അതാണ് മര്യാദ!
 
 ## Wanted next
+Themes not used yet: friendship, school life (in a classroom), public life, childhood play, grandparents and relatives.
+
 A confident silly logic idea: none yet.
 
 A Shikari Shambhu type idea: none of our ideas so far uses it. Example direction, not yet a script: Achan boasts he fears nothing, then something small turns up at home.
