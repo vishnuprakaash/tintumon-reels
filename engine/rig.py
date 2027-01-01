@@ -20,6 +20,7 @@ def arm(s,e,h,col,pat=None,w=34,sw=56,cutat=.43):
     l=math.hypot(b[0]-a[0],b[1]-a[1]) or 1; nx,ny=-(b[1]-a[1])/l*(sw/2+3),(b[0]-a[0])/l*(sw/2+3)
     if pat: g+=c(sw/2,f'url(#{pat})')+P(d,s=f'url(#{pat})',w=sw,x=B)
     return g+P(f'M{p[0]-nx:.1f},{p[1]-ny:.1f} L{p[0]+nx:.1f},{p[1]+ny:.1f}')
+PROPS={}  # held things a reel adds: name -> drawing, upright, with the fist at 0,0
 # ---- faces ----
 EX={ # ry,dx,dy,lidL,lidR,pr, brows
  'cheeky':(38,9,2,18,30,20,'M-88,-50 Q-55,-66 -20,-46','M36,-70 Q70,-92 100,-66'),
@@ -72,6 +73,7 @@ def arms(st,sh,col,pat,**k):
             a+=f'<g transform="translate({h[0]:.1f},{h[1]:.1f})">'+P('M-24,-74 L26,-74 L20,20 L-18,20 Z','#C9D3DA')+P('M-12,-62 L-8,8',s='#fff',w=7)+f'<ellipse cx="1" cy="-74" rx="25" ry="7" fill="#A8652F" stroke="{O}" stroke-width="5"/></g>'+hand('fist',h[0],h[1],0,-side)
         elif kind=='phone':
             a+=f'<g transform="translate({h[0]:.1f},{h[1]:.1f}) rotate({rot:.1f})">'+P('M-30,-96 Q-30,-106 -20,-106 L20,-106 Q30,-106 30,-96 L30,14 L-30,14 Z','#23242E')+'<rect x="-22" y="-94" width="44" height="92" rx="3" fill="#7FD3F0"/></g>'+hand('fist',h[0],h[1],0,-side)
+        elif kind in PROPS: a+=f'<g transform="translate({h[0]:.1f},{h[1]:.1f}) rotate({rot:.1f})">{PROPS[kind]}</g>'+hand('fist',h[0],h[1],0,-side)
         else: a+=hand(kind,h[0],h[1],rot,fl)
         g+=a
     return g
