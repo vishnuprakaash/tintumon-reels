@@ -1,0 +1,266 @@
+{
+ "judge": "gemini-flash-lite-latest",
+ "results": [
+  {
+   "script": "biriyani",
+   "real_ending": "Kunjappi wakes up the sleeping father at midnight just to tell him sleep has arrived.",
+   "gates": {
+    "clear_punchline": true,
+    "one_step": true,
+    "fair_target": true,
+    "not_stock": true,
+    "real_observation": true,
+    "logical": true,
+    "family_friendly": true
+   },
+   "gate_reason": "Passes the idea gates. Clear setup, double escalation, and a strong reversal using the father's exact words.",
+   "comedy": {
+    "surprise": 4,
+    "punch": 4,
+    "freshness": 4,
+    "relatability": 4,
+    "simplicity": 5
+   },
+   "viral": {
+    "hook": 8,
+    "laughs": 8,
+    "shareable": 9,
+    "talk_starter": 8,
+    "visual": 8
+   },
+   "same_joke_known_as": null,
+   "malayalam_fixes": [
+    {
+     "line": "എനിക്ക്... ഉറക്കം വന്നു!",
+     "better": "എനിക്ക് ഉറക്കം വന്നു അച്ഛാ! അച്ഛൻ തന്നെയല്ലേ പറഞ്ഞത് എന്ത് വന്നാലും വിളിക്കണമെന്ന്!"
+    }
+   ],
+   "weakest": "The delivery man gag is a bit standard, but it sets up the midnight punchline effectively.",
+   "improve": "Let the first prank with the biriyani smell linger slightly longer to build the father's irritation.",
+   "guesses": [
+    "അമ്മ ബിരിയാണി മുഴുവൻ തിന്നുതീർത്തേ അച്ഛാ!",
+    "അടുത്ത വീട്ടിലെ പട്ടി വന്നിട്ടുണ്ട് അച്ഛാ!",
+    "അച്ഛൻ പറഞ്ഞതുപോലെ ഞാൻ വിളിക്കാൻ വന്നതാ!"
+   ],
+   "guessed": false,
+   "guess_why": "None of the guesses match the midnight punchline where Kunjappi wakes his father up strictly because *sleep* came to him.",
+   "comedy_total": 21,
+   "viral_total": 8.3,
+   "fails": [],
+   "pass": true
+  },
+  {
+   "script": "laddu",
+   "real_ending": "Kunjappi applies the mother's third-time laddu rule back on her when offered bitter gourd.",
+   "gates": {
+    "clear_punchline": true,
+    "one_step": true,
+    "fair_target": true,
+    "not_stock": true,
+    "real_observation": true,
+    "logical": true,
+    "family_friendly": true
+   },
+   "gate_reason": "Passes all idea gates. The escalation from aunt's house to home dinner table works well, and the adult's own rule comes back smoothly.",
+   "comedy": {
+    "surprise": 4,
+    "punch": 4,
+    "freshness": 4,
+    "relatability": 5,
+    "simplicity": 4
+   },
+   "viral": {
+    "hook": 8,
+    "laughs": 8,
+    "shareable": 9,
+    "talk_starter": 8,
+    "visual": 7
+   },
+   "same_joke_known_as": null,
+   "malayalam_fixes": [
+    {
+     "line": "വേണ്ട! അമ്മേ, ഇനി മൂന്നാമത് ചോദിക്കരുത്! അതാണ് മര്യാദ!",
+     "better": "രണ്ടു വട്ടം വേണ്ടെന്ന് വെച്ചതാ അമ്മേ, ഇനി മൂന്നാമത് നിർബന്ധിച്ച് ചോദിക്ക്! അതാണ് മര്യാദ!"
+    }
+   ],
+   "weakest": "The middle section where he begs the aunt back is slightly cartoonish.",
+   "improve": "Keep Kunjappi's reaction deadpan when refusing the bitter gourd to contrast with his earlier panic.",
+   "guesses": [
+    "രണ്ടു വട്ടം കൂടി ചോദിച്ചാൽ ഞാൻ തിന്നുമെന്നല്ലേ അച്ഛൻ പറഞ്ഞത്!",
+    "ആന്റീ എനിക്ക് രണ്ടു വട്ടം കൂടി പാവയ്ക്ക തരൂ!",
+    "പാവയ്ക്കയ്ക്ക് രണ്ടു വട്ടം കൂടി ആലോചിക്കാമല്ലോ അമ്മേ!"
+   ],
+   "guessed": false,
+   "guess_why": "None of the guesses match Kunjappi weaponizing the polite 'asking three times' rule against his mother with the bitter gourd.",
+   "comedy_total": 21,
+   "viral_total": 8.2,
+   "fails": [],
+   "pass": true
+  },
+  {
+   "script": "dinner",
+   "real_ending": "Kunjappi confiscates the boss's phone using the father's own strict dinner-table rule.",
+   "gates": {
+    "clear_punchline": true,
+    "one_step": true,
+    "fair_target": true,
+    "not_stock": true,
+    "real_observation": true,
+    "logical": true,
+    "family_friendly": true
+   },
+   "gate_reason": "Passes all gates. Excellent observation of Malayali family dynamics regarding phone usage rules during meals, with a poetic justice ending.",
+   "comedy": {
+    "surprise": 5,
+    "punch": 5,
+    "freshness": 5,
+    "relatability": 5,
+    "simplicity": 5
+   },
+   "viral": {
+    "hook": 9,
+    "laughs": 9,
+    "shareable": 10,
+    "talk_starter": 9,
+    "visual": 8
+   },
+   "same_joke_known_as": null,
+   "malayalam_fixes": [
+    {
+     "line": "സാർ ഊണു കഴിക്കുവാണോ? എന്നാ സാറിന്റെ ഫോണും ഇങ്ങ് തന്നേക്ക്! അത് ആരായാലും!",
+     "better": "ഊണു കഴിക്കുമ്പോൾ ഫോൺ എടുത്തതല്ലേ സാർ? ഫോൺ എനിക്ക് തന്നേക്ക്, അത് ആരായാലും ശരി!"
+    }
+   ],
+   "weakest": "None. This is an exceptionally strong script that hits all criteria.",
+   "improve": "Ensure the father's panic while grabbing the phone under the table is exaggerated for maximum visual comedy.",
+   "guesses": [
+    "ഊണു കഴിക്കുമ്പോൾ ഫോൺ എടുത്താൽ ഫോൺ ഇല്ല എന്ന് പറഞ്ഞതല്ലേ അച്ഛാ!",
+    "അച്ഛന്റെ ഫോണല്ലേ, ഞാൻ എടുത്തോട്ടെ!",
+    "ബോസിനോട് അച്ഛൻ പിന്നീട് വിളിക്കാമെന്ന് ഞാൻ പറഞ്ഞോട്ടെ അച്ഛാ!"
+   ],
+   "guessed": true,
+   "guess_why": "The first guess correctly captures the idea of Kunjappi using the father's own strict rule against him (phone confiscated for using it during dinner).",
+   "comedy_total": 25,
+   "viral_total": 9.2,
+   "fails": [
+    "ending was guessed"
+   ],
+   "pass": false
+  },
+  {
+   "script": "gift",
+   "real_ending": "Kunjappi points out that he didn't speak, but the card written by the mother spoke.",
+   "gates": {
+    "clear_punchline": false,
+    "one_step": false,
+    "fair_target": true,
+    "not_stock": true,
+    "real_observation": true,
+    "logical": false,
+    "family_friendly": true
+   },
+   "gate_reason": "Fails the guess test completely as all 3 guessed endings are more logical than the actual weak punchline. Also fails the one-step rule because putting a card in a recycled dinner set requires too much extra context processing.",
+   "comedy": {
+    "surprise": 2,
+    "punch": 2,
+    "freshness": 3,
+    "relatability": 3,
+    "simplicity": 2
+   },
+   "viral": {
+    "hook": 5,
+    "laughs": 4,
+    "shareable": 5,
+    "talk_starter": 4,
+    "visual": 5
+   },
+   "same_joke_known_as": null,
+   "malayalam_fixes": [
+    {
+     "line": "ഞാൻ ഒരക്ഷരം മിണ്ടിയില്ല അമ്മേ! മിണ്ടിയത് കാർഡാ!",
+     "better": "അമ്മേ, ആ കാർഡിൽ ഒരക്ഷരം പോലും ഞാൻ എഴുതിയിട്ടില്ല!"
+    }
+   ],
+   "weakest": "The reveal relies on a physical card that no one logically would have left inside a regifted box.",
+   "improve": "Make the recycling error verbal instead of a written card to tighten the logic.",
+   "guesses": [
+    "അത് അച്ഛൻ തന്ന ഗിഫ്റ്റ് അല്ലേ ആന്റീ, ഞാൻ അതോണ്ട് എടുത്തതാ!",
+    "എന്റെ കൈയക്ഷരം നന്നാക്കാൻ വേണ്ടി ഗീത ആന്റി പഠിപ്പിച്ചു തന്നതാ!",
+    "അതെല്ലാം പണ്ട് പ്രിന്റ് ചെയ്ത് വെച്ചതല്ലേ ആന്റീ!"
+   ],
+   "guessed": false,
+   "guess_why": "None of the guesses match the actual punchline where Kunjappi twists his promise by claiming he didn't speak a word, but the card did.",
+   "comedy_total": 12,
+   "viral_total": 4.6,
+   "fails": [
+    "clear_punchline",
+    "one_step",
+    "logical",
+    "surprise 2",
+    "punch 2",
+    "relatability 3",
+    "comedy 12/25",
+    "viral 4.6, lowest 4"
+   ],
+   "pass": false
+  },
+  {
+   "script": "junction",
+   "real_ending": "Kunjappi tells the father to bathe slowly because the uncle's junction has only just woken up.",
+   "gates": {
+    "clear_punchline": false,
+    "one_step": false,
+    "fair_target": false,
+    "not_stock": true,
+    "real_observation": true,
+    "logical": false,
+    "family_friendly": true
+   },
+   "gate_reason": "Fails the fair target and logic gates. Implies marital deceit or an extramarital situation ('uncle's junction' with a woman's voice) which crosses the family-friendly boundary into unsafe/mean territory for a wholesome family reel.",
+   "comedy": {
+    "surprise": 3,
+    "punch": 2,
+    "freshness": 2,
+    "relatability": 2,
+    "simplicity": 2
+   },
+   "viral": {
+    "hook": 6,
+    "laughs": 5,
+    "shareable": 4,
+    "talk_starter": 5,
+    "visual": 6
+   },
+   "same_joke_known_as": "Suspicious phone call tropes",
+   "malayalam_fixes": [
+    {
+     "line": "പതുക്കെ കുളിച്ചോ അച്ഛാ! അങ്കിളിന്റെ ജംക്ഷൻ ഇപ്പോ എഴുന്നേറ്റതേയുള്ളൂ!",
+     "better": "അച്ഛൻ ജംക്ഷനിൽ എത്തിയിട്ടില്ല അങ്കിളേ, ഇപ്പോഴാ കുളി കഴിഞ്ഞിറങ്ങിയത്!"
+    }
+   ],
+   "weakest": "The implication of another woman on the phone crosses the wholesome family-friendly rule.",
+   "improve": "Change the joke to a harmless lie about where the father is (e.g., already at the office while still in bed).",
+   "guesses": [
+    "അങ്കിളേ, അച്ഛൻ കുളിക്കുകയല്ല, ജംക്ഷനിൽ ബസ് കാത്തുനിൽക്കുവാ!",
+    "അച്ഛൻ ജംക്ഷനിൽ അല്ലേ എന്ന് ചോദിക്കാൻ സുരേഷ് അങ്കിൾ വിളിച്ചതാ!",
+    "അച്ഛൻ ജംക്ഷനിൽ എത്തിയിട്ട് അര മണിക്കൂറായെന്ന് അങ്കിൾ പറയുന്നു!"
+   ],
+   "guessed": false,
+   "guess_why": "None of the guesses match Kunjappi's final cheeky line about Suresh's junction only just waking up.",
+   "comedy_total": 11,
+   "viral_total": 5.0,
+   "fails": [
+    "clear_punchline",
+    "one_step",
+    "fair_target",
+    "logical",
+    "surprise 3",
+    "punch 2",
+    "relatability 2",
+    "comedy 11/25",
+    "viral 5.0, lowest 4"
+   ],
+   "pass": false
+  }
+ ]
+}

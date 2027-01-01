@@ -1,0 +1,101 @@
+{
+ "judge": "gemini-flash-lite-latest",
+ "results": [
+  {
+   "script": "dinner",
+   "real_ending": "Kunjappi asks the boss on the phone to hand over his phone too, since he is eating.",
+   "gates": {
+    "clear_punchline": true,
+    "one_step": true,
+    "fair_target": true,
+    "not_stock": true,
+    "real_observation": true,
+    "logical": true,
+    "family_friendly": true
+   },
+   "gate_reason": "Passes all idea gates. The joke targets the hypocrisy of the father making rules he doesn't follow. Good escalating trouble with the phone call still active.",
+   "comedy": {
+    "surprise": 4,
+    "punch": 5,
+    "freshness": 4,
+    "relatability": 5,
+    "simplicity": 5
+   },
+   "viral": {
+    "hook": 8,
+    "laughs": 8,
+    "shareable": 9,
+    "talk_starter": 8,
+    "visual": 8
+   },
+   "same_joke_known_as": null,
+   "malayalam_fixes": [],
+   "weakest": "The transition of the boss still being on speaker needs to be visually snappy so viewers instantly get that he's also eating while calling.",
+   "improve": "Make sure the boss's chewing sound is loud and clear on the audio mix for an extra laugh before Kunjappi's final line.",
+   "guesses": [
+    "അച്ഛനും നാളെ രാവിലെ വരെ ഫോൺ ഇല്ല, കൊണ്ടുപോയി basket-ൽ ഇടൂ.",
+    "ഇനി ബോസിനോട് ആര് പറയും, അച്ഛൻ ബോസിന്റെ ഫോൺ എടുത്തു തന്നതല്ലേ?",
+    "അച്ഛൻ ഇനി ബോസിന്റെ ഫോണും എടുത്തു തരുമോ?"
+   ],
+   "guessed": true,
+   "guess_why": "The boy applies the father's exact rule ('ആരായാലും') right back at him, demanding the boss's phone too. Guess 1 captures this exact twist ('അച്ഛനും ഫോൺ ഇല്ല, basket-ൽ ഇടൂ'). Guesses 2 and 3 miss the specific punchline of confiscating the boss's phone.",
+   "comedy_total": 23,
+   "viral_total": 8.3,
+   "fails": [
+    "ending was guessed"
+   ],
+   "pass": false
+  },
+  {
+   "script": "junction",
+   "real_ending": "Kunjappi tells Achan to bathe slowly because Suresh uncle is still sleeping/waking up at home.",
+   "gates": {
+    "clear_punchline": true,
+    "one_step": true,
+    "fair_target": true,
+    "not_stock": true,
+    "real_observation": true,
+    "logical": false,
+    "family_friendly": true
+   },
+   "gate_reason": "Fails the logic gate. If Suresh is on the phone saying he has been waiting at the junction for half an hour, he cannot simultaneously be at home with his mother shouting about tea. The geography and timeline completely collapse.",
+   "comedy": {
+    "surprise": 2,
+    "punch": 2,
+    "freshness": 2,
+    "relatability": 3,
+    "simplicity": 2
+   },
+   "viral": {
+    "hook": 5,
+    "laughs": 4,
+    "shareable": 4,
+    "talk_starter": 3,
+    "visual": 6
+   },
+   "same_joke_known_as": null,
+   "malayalam_fixes": [],
+   "weakest": "Complete logical flaw: Suresh cannot be waiting at the junction and at home having tea at the exact same moment on the same call.",
+   "improve": "Scrap the Suresh-at-junction setup entirely or fix the logic so the person lying is caught by someone else present at the scene.",
+   "guesses": [
+    "അപ്പോൾ അച്ഛൻ ജംക്ഷനിലല്ല, ബാത്റൂമിലാണെന്ന് അങ്കിൾ അറിഞ്ഞു!",
+    "ഇനി സുരേഷ് അങ്കിൾ നേരെ വീട്ടിലേക്ക് വരുമോ?",
+    "അച്ഛന്റെ കള്ളത്തരം കയ്യോടെ പിടിച്ചു!"
+   ],
+   "guessed": true,
+   "guess_why": "The joke is that Suresh is actually at home waking up, completely exposing the father's lie that he reached the junction. Guess 3 correctly identifies that the father's deception was caught red-handed ('കള്ളത്തരം കയ്യോടെ പിടിച്ചു!'). Guesses 1 and 2 focus on wrong narrative directions.",
+   "comedy_total": 11,
+   "viral_total": 4.2,
+   "fails": [
+    "ending was guessed",
+    "logical",
+    "surprise 2",
+    "punch 2",
+    "relatability 3",
+    "comedy 11/25",
+    "viral 4.2, lowest 3"
+   ],
+   "pass": false
+  }
+ ]
+}

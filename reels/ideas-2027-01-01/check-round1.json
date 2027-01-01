@@ -1,0 +1,542 @@
+{
+ "judge": "gemini-flash-lite-latest",
+ "results": [
+  {
+   "script": "gift",
+   "real_ending": "Kunjappi says he didn't say a single word, the card did.",
+   "guessed": false,
+   "gates": {
+    "clear_punchline": true,
+    "one_step": true,
+    "fair_target": true,
+    "not_stock": true,
+    "real_observation": true,
+    "logical": true,
+    "family_friendly": true
+   },
+   "gate_reason": "Passes all gates. Relatable Malayali gift-recycling culture.",
+   "comedy": {
+    "surprise": 4,
+    "punch": 4,
+    "freshness": 4,
+    "relatability": 5,
+    "simplicity": 5
+   },
+   "viral": {
+    "hook": 9,
+    "laughs": 8,
+    "shareable": 9,
+    "talk_starter": 9,
+    "visual": 8
+   },
+   "same_joke_known_as": null,
+   "malayalam_fixes": [],
+   "weakest": "None. Very strong cultural touchpoint.",
+   "improve": "Keep as is.",
+   "guesses": [
+    "Mother said not to say a word, so I'm just nodding!",
+    "Geetha Auntie, Mother said you'd never find out it was your old gift!",
+    "I told Mother we should have changed the card first!"
+   ],
+   "comedy_total": 22,
+   "viral_total": 8.7,
+   "fails": [],
+   "pass": true
+  },
+  {
+   "script": "junction",
+   "real_ending": "Kunjappi tells the friend on the phone that the person at the junction is soaping his head.",
+   "guessed": false,
+   "gates": {
+    "clear_punchline": true,
+    "one_step": true,
+    "fair_target": true,
+    "not_stock": true,
+    "real_observation": true,
+    "logical": true,
+    "family_friendly": true
+   },
+   "gate_reason": "Passes all gates. Great visual setup with phone speaker.",
+   "comedy": {
+    "surprise": 4,
+    "punch": 4,
+    "freshness": 4,
+    "relatability": 5,
+    "simplicity": 5
+   },
+   "viral": {
+    "hook": 9,
+    "laughs": 8,
+    "shareable": 9,
+    "talk_starter": 8,
+    "visual": 9
+   },
+   "same_joke_known_as": null,
+   "malayalam_fixes": [],
+   "weakest": "None. Very strong visual potential.",
+   "improve": "Keep as is.",
+   "guesses": [
+    "He's at the junction inside the bathroom bucket, Uncle!",
+    "Wait, Uncle, the junction just started soaping its head!",
+    "He's at the junction, but he forgot to bring his clothes!"
+   ],
+   "comedy_total": 22,
+   "viral_total": 8.6,
+   "fails": [],
+   "pass": true
+  },
+  {
+   "script": "laddu",
+   "real_ending": "Kunjappi restarts the polite 'no' routine for the next laddu.",
+   "guessed": false,
+   "gates": {
+    "clear_punchline": true,
+    "one_step": true,
+    "fair_target": true,
+    "not_stock": true,
+    "real_observation": true,
+    "logical": true,
+    "family_friendly": true
+   },
+   "gate_reason": "Passes all gates. Great escalation of the polite guest rule.",
+   "comedy": {
+    "surprise": 4,
+    "punch": 5,
+    "freshness": 4,
+    "relatability": 5,
+    "simplicity": 4
+   },
+   "viral": {
+    "hook": 8,
+    "laughs": 9,
+    "shareable": 9,
+    "talk_starter": 8,
+    "visual": 9
+   },
+   "same_joke_known_as": null,
+   "malayalam_fixes": [],
+   "weakest": "None.",
+   "improve": "Keep as is.",
+   "guesses": [
+    "No thanks, I've already reached my limit of being polite!",
+    "Can you ask me three more times for the next laddu too?",
+    "I'll take the whole plate now to make up for the first two 'no's!"
+   ],
+   "comedy_total": 22,
+   "viral_total": 8.6,
+   "fails": [],
+   "pass": true
+  },
+  {
+   "script": "biriyani",
+   "real_ending": "Kunjappi wakes Father at midnight just to say sleep came to him.",
+   "guessed": false,
+   "gates": {
+    "clear_punchline": true,
+    "one_step": true,
+    "fair_target": true,
+    "not_stock": true,
+    "real_observation": true,
+    "logical": true,
+    "family_friendly": true
+   },
+   "gate_reason": "Passes all gates. Classic malicious compliance on 'wake me no matter what'.",
+   "comedy": {
+    "surprise": 4,
+    "punch": 4,
+    "freshness": 4,
+    "relatability": 5,
+    "simplicity": 5
+   },
+   "viral": {
+    "hook": 8,
+    "laughs": 8,
+    "shareable": 9,
+    "talk_starter": 8,
+    "visual": 8
+   },
+   "same_joke_known_as": null,
+   "malayalam_fixes": [],
+   "weakest": "Slightly predictable punchline, but fits the formula well.",
+   "improve": "Ensure the timing of the midnight wake-up hits fast.",
+   "guesses": [
+    "A mosquito came, and you said to call you no matter what!",
+    "The sun came up, so I thought I should wake you!",
+    "Nothing came, I just wanted to make sure you were still sleeping!"
+   ],
+   "comedy_total": 22,
+   "viral_total": 8.3,
+   "fails": [],
+   "pass": true
+  },
+  {
+   "script": "dinner",
+   "real_ending": "Kunjappi tells the boss on the phone that Father won't be available until morning per his own rules.",
+   "guessed": false,
+   "gates": {
+    "clear_punchline": true,
+    "one_step": true,
+    "fair_target": true,
+    "not_stock": true,
+    "real_observation": true,
+    "logical": true,
+    "family_friendly": true
+   },
+   "gate_reason": "Passes all gates. Excellent use of hypocrisy reversal.",
+   "comedy": {
+    "surprise": 4,
+    "punch": 4,
+    "freshness": 4,
+    "relatability": 5,
+    "simplicity": 5
+   },
+   "viral": {
+    "hook": 8,
+    "laughs": 8,
+    "shareable": 9,
+    "talk_starter": 8,
+    "visual": 8
+   },
+   "same_joke_known_as": null,
+   "malayalam_fixes": [],
+   "weakest": "None.",
+   "improve": "Keep as is.",
+   "guesses": [
+    "Hello Boss, my father is busy eating and has no phone until tomorrow!",
+    "Sorry Boss, the rule-maker is currently a rule-breaker!",
+    "I'll give this back to you tomorrow morning, Father!"
+   ],
+   "comedy_total": 22,
+   "viral_total": 8.3,
+   "fails": [],
+   "pass": true
+  },
+  {
+   "script": "switch-off",
+   "real_ending": "Kunjappi refuses to turn on the TV until Father admits cartoons are necessary.",
+   "guessed": false,
+   "gates": {
+    "clear_punchline": true,
+    "one_step": true,
+    "fair_target": true,
+    "not_stock": true,
+    "real_observation": true,
+    "logical": true,
+    "family_friendly": true
+   },
+   "gate_reason": "Passes all idea gates. Clean, logical turnabout on electricity saving rules.",
+   "comedy": {
+    "surprise": 4,
+    "punch": 4,
+    "freshness": 4,
+    "relatability": 5,
+    "simplicity": 4
+   },
+   "viral": {
+    "hook": 8,
+    "laughs": 8,
+    "shareable": 9,
+    "talk_starter": 8,
+    "visual": 8
+   },
+   "same_joke_known_as": null,
+   "malayalam_fixes": [],
+   "weakest": "None major; strong family dynamic.",
+   "improve": "Keep as is.",
+   "guesses": [
+    "I'm just saving you another three thousand rupees, Father!",
+    "Now the TV is unnecessary because the match is over!",
+    "If I turn it on, will you admit that cartoons are necessary too?"
+   ],
+   "comedy_total": 21,
+   "viral_total": 8.3,
+   "fails": [],
+   "pass": true
+  },
+  {
+   "script": "half",
+   "real_ending": "Kunjappi tells Father to take the whole homework since he wanted to halve everything.",
+   "guessed": true,
+   "gates": {
+    "clear_punchline": true,
+    "one_step": true,
+    "fair_target": true,
+    "not_stock": false,
+    "real_observation": true,
+    "logical": true,
+    "family_friendly": true
+   },
+   "gate_reason": "It is a variation of the logged joke #003 half. Fails the not_stock/repeat test against the joke log.",
+   "comedy": {
+    "surprise": 4,
+    "punch": 4,
+    "freshness": 2,
+    "relatability": 5,
+    "simplicity": 5
+   },
+   "viral": {
+    "hook": 8,
+    "laughs": 7,
+    "shareable": 8,
+    "talk_starter": 6,
+    "visual": 7
+   },
+   "same_joke_known_as": "003 half",
+   "malayalam_fixes": [],
+   "weakest": "Already logged and processed in the comedy database.",
+   "improve": "Drop this idea as it's a duplicate of joke #003.",
+   "guesses": [
+    "I was just following your rule about sharing the work, Father!",
+    "At least I got the bigger half of the scolding today!",
+    "From now on, I'll do my half of the homework and you do yours!"
+   ],
+   "comedy_total": 20,
+   "viral_total": 7.3,
+   "fails": [
+    "ending was guessed",
+    "not_stock",
+    "viral 7.3, lowest 6"
+   ],
+   "pass": false
+  },
+  {
+   "script": "otp",
+   "real_ending": "Kunjappi tells the delivery man to take the parcel back because Father doesn't know Amma's birthday.",
+   "guessed": true,
+   "gates": {
+    "clear_punchline": true,
+    "one_step": true,
+    "fair_target": true,
+    "not_stock": false,
+    "real_observation": true,
+    "logical": true,
+    "family_friendly": true
+   },
+   "gate_reason": "It is identical to the logged joke #002 otp. Fails the not_stock/repeat test.",
+   "comedy": {
+    "surprise": 4,
+    "punch": 4,
+    "freshness": 1,
+    "relatability": 5,
+    "simplicity": 5
+   },
+   "viral": {
+    "hook": 8,
+    "laughs": 7,
+    "shareable": 8,
+    "talk_starter": 6,
+    "visual": 7
+   },
+   "same_joke_known_as": "002 otp",
+   "malayalam_fixes": [],
+   "weakest": "Duplicate of an already logged core joke.",
+   "improve": "Drop this idea as it is already recorded in the joke log.",
+   "guesses": [
+    "If you don't know the date, you're definitely a hacker!",
+    "Wrong answer, now the phone is locked until you remember!",
+    "I think the delivery man knows the date better than you do!"
+   ],
+   "comedy_total": 19,
+   "viral_total": 7.3,
+   "fails": [
+    "ending was guessed",
+    "not_stock",
+    "comedy 19/25",
+    "viral 7.3, lowest 6"
+   ],
+   "pass": false
+  },
+  {
+   "script": "five-minutes",
+   "real_ending": "Kunjappi asks the teacher whether she means a real five minutes or his parents' five minutes.",
+   "guessed": true,
+   "gates": {
+    "clear_punchline": true,
+    "one_step": true,
+    "fair_target": true,
+    "not_stock": true,
+    "real_observation": true,
+    "logical": true,
+    "family_friendly": true
+   },
+   "gate_reason": "Guessed ending matches one of the expected tropes, failing the guess test.",
+   "comedy": {
+    "surprise": 3,
+    "punch": 3,
+    "freshness": 3,
+    "relatability": 5,
+    "simplicity": 4
+   },
+   "viral": {
+    "hook": 7,
+    "laughs": 7,
+    "shareable": 7,
+    "talk_starter": 6,
+    "visual": 6
+   },
+   "same_joke_known_as": null,
+   "malayalam_fixes": [],
+   "weakest": "Too easily guessed by the judge.",
+   "improve": "Rework the punchline so the 'parents' five minutes' joke lands from a completely unexpected angle.",
+   "guesses": [
+    "Don't worry Teacher, my five minutes will take at least two hours!",
+    "Is that a real five minutes or my parents' five minutes?",
+    "If I stay out for five minutes, I'll see you next year!"
+   ],
+   "comedy_total": 18,
+   "viral_total": 6.7,
+   "fails": [
+    "ending was guessed",
+    "surprise 3",
+    "punch 3",
+    "comedy 18/25",
+    "viral 6.7, lowest 6"
+   ],
+   "pass": false
+  },
+  {
+   "script": "umbrella",
+   "real_ending": "Kunjappi points out that Mother only said the umbrella shouldn't get wet, not the books.",
+   "guessed": true,
+   "gates": {
+    "clear_punchline": true,
+    "one_step": true,
+    "fair_target": true,
+    "not_stock": true,
+    "real_observation": true,
+    "logical": true,
+    "family_friendly": true
+   },
+   "gate_reason": "Guessed ending matches standard literal compliance jokes, failing the guess test.",
+   "comedy": {
+    "surprise": 3,
+    "punch": 3,
+    "freshness": 2,
+    "relatability": 4,
+    "simplicity": 5
+   },
+   "viral": {
+    "hook": 7,
+    "laughs": 6,
+    "shareable": 7,
+    "talk_starter": 6,
+    "visual": 7
+   },
+   "same_joke_known_as": null,
+   "malayalam_fixes": [],
+   "weakest": "Too familiar as a school joke trope.",
+   "improve": "Needs a sharper twist on how the books were protected instead of just getting wet.",
+   "guesses": [
+    "You said the umbrella shouldn't get wet, you didn't say anything about the books!",
+    "The umbrella is new, but these books are already old!",
+    "I used the books to keep the umbrella dry, Mother!"
+   ],
+   "comedy_total": 17,
+   "viral_total": 6.6,
+   "fails": [
+    "ending was guessed",
+    "surprise 3",
+    "punch 3",
+    "comedy 17/25",
+    "viral 6.6, lowest 6"
+   ],
+   "pass": false
+  },
+  {
+   "script": "names-board",
+   "real_ending": "Kunjappi writes the teacher's name on the board because she was talking outside.",
+   "guessed": true,
+   "gates": {
+    "clear_punchline": true,
+    "one_step": true,
+    "fair_target": true,
+    "not_stock": true,
+    "real_observation": true,
+    "logical": true,
+    "family_friendly": true
+   },
+   "gate_reason": "Fails the guess test; the student-punishing-teacher trope is heavily used online.",
+   "comedy": {
+    "surprise": 3,
+    "punch": 3,
+    "freshness": 2,
+    "relatability": 4,
+    "simplicity": 5
+   },
+   "viral": {
+    "hook": 7,
+    "laughs": 6,
+    "shareable": 7,
+    "talk_starter": 6,
+    "visual": 7
+   },
+   "same_joke_known_as": "classic classroom monitor trope",
+   "malayalam_fixes": [],
+   "weakest": "Stock classroom joke seen in multiple meme formats.",
+   "improve": "Rewrite with a fresh angle on classroom discipline.",
+   "guesses": [
+    "You said anyone who talks goes out, so see you later, Teacher!",
+    "The rule is for everyone, and you talked the most!",
+    "I'm just following the leader's instructions, Teacher!"
+   ],
+   "comedy_total": 17,
+   "viral_total": 6.6,
+   "fails": [
+    "ending was guessed",
+    "surprise 3",
+    "punch 3",
+    "comedy 17/25",
+    "viral 6.6, lowest 6"
+   ],
+   "pass": false
+  },
+  {
+   "script": "only-asked",
+   "real_ending": "Kunjappi didn't mention the shirt tag because Father didn't ask about it specifically.",
+   "guessed": true,
+   "gates": {
+    "clear_punchline": true,
+    "one_step": true,
+    "fair_target": true,
+    "not_stock": true,
+    "real_observation": true,
+    "logical": true,
+    "family_friendly": true
+   },
+   "gate_reason": "Guessed ending matches the predictable literal-answering formula.",
+   "comedy": {
+    "surprise": 3,
+    "punch": 3,
+    "freshness": 2,
+    "relatability": 4,
+    "simplicity": 4
+   },
+   "viral": {
+    "hook": 7,
+    "laughs": 6,
+    "shareable": 7,
+    "talk_starter": 6,
+    "visual": 7
+   },
+   "same_joke_known_as": null,
+   "malayalam_fixes": [],
+   "weakest": "Too stock a setup for malicious compliance.",
+   "improve": "Give the tag a funnier consequence that isn't just people laughing.",
+   "guesses": [
+    "You told me to answer only what you asked, and you didn't ask about the tag!",
+    "I didn't want to say more than one word and break your rule!",
+    "I thought the tag was part of the 'everyone looking' plan!"
+   ],
+   "comedy_total": 16,
+   "viral_total": 6.6,
+   "fails": [
+    "ending was guessed",
+    "surprise 3",
+    "punch 3",
+    "comedy 16/25",
+    "viral 6.6, lowest 6"
+   ],
+   "pass": false
+  }
+ ]
+}
