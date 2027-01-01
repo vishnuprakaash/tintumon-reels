@@ -1,5 +1,5 @@
 """One Gemini TTS call per line (free tier). Never uses gemini-3.8-flash-tts, which the daily Pottum Podiyum reel needs."""
-import base64, io, json, os, sys, time
+import base64, io, json, os, re, sys, time
 from pathlib import Path
 import numpy as np, soundfile as sf
 from google import genai
@@ -7,6 +7,8 @@ from google.genai import types
 R = Path("reels") / Path(os.environ["REEL"]).name
 OUT = R / "gemini"; OUT.mkdir(exist_ok=True)
 req = json.load(open(R / "voices.json", encoding="utf-8"))
+stretched = [j[0] for j in req["lines"] if re.search(r"([A-Za-z\u0d00-\u0d7f])\1\1", j[3])]
+if stretched: sys.exit(f"stretched letters may be spelled out, write Hmm, not Hmmmm: {stretched}")
 only = [x for x in os.environ.get("ONLY", "").split(",") if x]
 key = os.environ.get("GEMINI_API_KEY", "").strip()
 if not key: sys.exit("GEMINI_API_KEY secret is missing in this repository")
@@ -24,13 +26,14 @@ def say(m, text, voice, style):
     it = c.interactions.create(model=m, input=[{"type": "user_input", "content": [{"type": "text", "text": text, "annotations": [{"type": "speech_metadata", "style": style}]}]}],
         response_format={"type": "audio"}, generation_config={"speech_config": [{"voice": voice}]})
     o = it.output_audio; return decode(o.data if hasattr(o, "data") else o["data"])
+PACE = "Brisk, natural everyday pace, no long pauses, every word spoken as a word."
 bad = []
 def one(job):
     i, who, style, text = job; f = OUT / f"{i}.wav"; voice, base = req["cast"][who]
     for m in MODELS:
         for k in range(4):
             if m in dead: break
-            try: a, sr = say(m, text, voice, f"{base} {style}"); sf.write(f, a, sr); print(i, who, m, round(len(a) / sr, 2), "s", flush=True); return
+            try: a, sr = say(m, text, voice, f"{base} {style} {PACE}"); sf.write(f, a, sr); print(i, who, m, round(len(a) / sr, 2), "s", flush=True); return
             except Exception as e:
                 print("failed", i, m, str(e)[:250], flush=True)
                 if "PerDay" in str(e) or "per day" in str(e) or "404" in str(e): dead.add(m)
