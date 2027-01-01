@@ -27,7 +27,7 @@ Surprise, Punch, Freshness, Relatability, Simplicity. **Build only if Surprise, 
 **Pass: 8.0 or more, nothing below 7.**
 
 ## 4. How it is run
-- At least 3 scripts compete. `check_content.py` does the guess test blind first, then Gemini scores in shuffled order without knowing Claude's favourite. Claude judges too, by the same rules, and the stricter verdict counts.
+- At least 3 scripts compete. `check_content.py` does the guess test blind first, compares the guesses with the real ending in a separate step, then Gemini scores in shuffled order without knowing Claude's favourite. Claude judges too, by the same rules, and the stricter verdict counts. Always read the three guesses yourself: Gemini is lenient about what counts as the same ending.
 - A script that misses is improved on its weakest point and scored again, twice at most, then dropped.
 - **If nothing passes, no reel is made that day. Say so and show the best score; never force one.**
 - Scores are a judgement, not a promise of views. Once reels are live, compare them with real shares and watch time and adjust.

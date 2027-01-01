@@ -1,4 +1,4 @@
-"""Runs CONTENT_CHECK.md with Gemini: first guesses each ending with the last line hidden, then scores. Two free requests per run."""
+"""Runs CONTENT_CHECK.md with Gemini: first guesses each ending with the last line hidden, then scores. Three free requests per run."""
 import json, os, random, sys
 from pathlib import Path
 from google import genai
@@ -24,13 +24,16 @@ def split(s):   # everything before Kunjappi's last line, and that line
 _, g = ask("You watch Malayalam family comedy reels. Each script below stops just before the boy Kunjappi's last line. For each, write the 3 endings most viewers would expect, most expected first, one short sentence each in English.\n\n" +
     "\n\n".join(f"### {k}\n{split(cands[n])[0]}" for k, n in names.items()) + "\n\nReturn a JSON list: {script (exactly as in its heading, such as \"Script 1\"), endings: [3 texts]}", .6, ["endings"])
 ends = {x["script"]: x["endings"] for x in g}
+_, mt = ask("For each Malayalam comedy script you get the boy's real last line and 3 endings that viewers guessed. Mark a guess true if a viewer who guessed it would say 'I saw that coming': the same idea, trick or reveal, even in other words or with other details. Be strict.\n\n" +
+    "\n\n".join(f"### {k}\n{cands[n]}\nGuesses: {json.dumps(ends[k], ensure_ascii=False)}" for k, n in names.items()) + "\n\nReturn a JSON list: {script (exactly as in its heading), same: [3 x true/false], why: text}", .1, ["same"])
+seen = {x["script"]: x for x in mt}
 p = "You are a strict comedy editor for Malayalam Instagram Reels made for families in Kerala. Judge each script by this standard. Be harsh: most scripts should fail.\n\n" + Path("CONTENT_CHECK.md").read_text(encoding="utf-8").split("## 4.")[0]
-p += "\n\n## Topics already used\n" + Path("reels/joke-log.md").read_text(encoding="utf-8") + "\n(A script that is itself one of these is being re-checked; do not fail it for that.)"
+p += "\n\n## Topics already used\n" + Path("reels/joke-log.md").read_text(encoding="utf-8") + "\n(Lines that say \"scored but not made\" are unused ideas, not repeats.)"
 p += "\n\n" + "\n\n".join(f"### {k}\n{cands[n]}\nEndings viewers guessed before seeing the last line: {json.dumps(ends.get(k, []), ensure_ascii=False)}" for k, n in names.items())
-p += "\n\nReturn a JSON list, one item per script: {script (exactly as in its heading), real_ending: short English meaning of the last line, guessed: true if the real ending is essentially one of the guessed endings, gates: {" + ", ".join(f"{x}: true/false" for x in GATES) + "}, gate_reason: text, comedy: {" + ", ".join(COM) + "} (1 to 5), viral: {" + ", ".join(V) + "} (1 to 10), same_joke_known_as: text or null (only the same joke with the same ending), malayalam_fixes: [{line, better}], weakest: text, improve: text}"
-m, out = ask(p, .2, ["guessed", "gates", "comedy", "viral"])
+p += "\n\nReturn a JSON list, one item per script: {script (exactly as in its heading), real_ending: short English meaning of the last line, gates: {" + ", ".join(f"{x}: true/false" for x in GATES) + "}, gate_reason: text, comedy: {" + ", ".join(COM) + "} (1 to 5), viral: {" + ", ".join(V) + "} (1 to 10), same_joke_known_as: text or null (only the same joke with the same ending), malayalam_fixes: [{line, better}], weakest: text, improve: text}"
+m, out = ask(p, .2, ["gates", "comedy", "viral"])
 for o in out:
-    k = o["script"]; o["script"] = names.get(k, k); o["guesses"] = ends.get(k, []); s, v = o["comedy"], o["viral"]
+    k = o["script"]; o["script"] = names.get(k, k); o["guesses"] = ends.get(k, []); o["guessed"] = any(seen[k]["same"]); o["guess_why"] = seen[k]["why"]; s, v = o["comedy"], o["viral"]
     o["comedy_total"] = sum(s[x] for x in COM); o["viral_total"] = round(sum(V[x] * v[x] for x in V) / sum(V.values()), 2); why = []
     if o["guessed"]: why.append("ending was guessed")
     why += [x for x in GATES if not o["gates"][x]] + [f"{x} {s[x]}" for x in ("surprise", "punch", "relatability") if s[x] < 4]
