@@ -1,0 +1,80 @@
+{
+ "judge": "gemini-flash-lite-latest",
+ "results": [
+  {
+   "script": "half",
+   "gates_failed": [],
+   "scores": {
+    "hook": 9,
+    "relatable": 9,
+    "laughs": 9,
+    "punchline": 9,
+    "shareable": 10,
+    "talk_starter": 9,
+    "fresh": 8,
+    "visual": 9
+   },
+   "resembles": "Classic 'sharing is caring' parent trap reversed via school punishment/homework",
+   "malayalam_fixes": [
+    {
+     "line": "ഇത് പകുതിയാക്കണ്ട അമ്മേ, മുഴുവൻ അച്ഛന് കൊടുത്തോ! അതാണ് സ്നേഹം!",
+     "better": "പകുതി അല്ല അമ്മേ, ഇത് മുഴുവൻ അച്ഛനുള്ളതാ... അതാണ് സ്നേഹം!"
+    }
+   ],
+   "weakest": "The math homework logic requires a slight stretch to believe father did his half wrong on purpose/accident quickly enough.",
+   "improve": "Show father sweating over just one particularly absurd calculation to ramp up the middle laugh.",
+   "total": 9.08,
+   "pass": true
+  },
+  {
+   "script": "only-asked",
+   "gates_failed": [],
+   "scores": {
+    "hook": 8,
+    "relatable": 9,
+    "laughs": 8,
+    "punchline": 8,
+    "shareable": 9,
+    "talk_starter": 8,
+    "fresh": 7,
+    "visual": 8
+   },
+   "resembles": "Classic literal-compliance parental warning trope (malicious compliance)",
+   "malayalam_fixes": [
+    {
+     "line": "അച്ഛൻ ചോദിച്ചില്ലല്ലോ! ...ഇനി പാന്റിന്റെ കാര്യം ചോദിക്കുന്നുണ്ടോ?",
+     "better": "അച്ഛൻ ചോദിച്ചില്ലല്ലോ! ...അതുനിൽക്കട്ടെ, പാന്റിലെ ആ ടാഗ് കൂടി ഞാൻ എടുക്കട്ടേ?"
+    }
+   ],
+   "weakest": "The visual setup of the price tag hanging is a bit cliché in family comedy.",
+   "improve": "Add a quick beat where Kunjappi actually tries to warn him using sign language or subtle hints before giving up to strictly obey.",
+   "total": 8.23,
+   "pass": true
+  },
+  {
+   "script": "biriyani",
+   "gates_failed": [],
+   "scores": {
+    "hook": 8,
+    "relatable": 8,
+    "laughs": 7,
+    "punchline": 7,
+    "shareable": 8,
+    "talk_starter": 7,
+    "fresh": 6,
+    "visual": 8
+   },
+   "resembles": "Classic 'waking up for a silly reason after strict warning' trope",
+   "malayalam_fixes": [
+    {
+     "line": "എനിക്ക്... ഉറക്കം വന്നു!",
+     "better": "എനിക്ക്... കൊതുക് കടിച്ചു!"
+    }
+   ],
+   "weakest": "The midnight punchline ('I got sleepy') is a bit weak compared to the high stakes of the midday biriyani joke.",
+   "improve": "Make the midnight reason something Kunjappi was explicitly told to report, like a mosquito biting him or needing water, to tighten the logic.",
+   "total": 7.46,
+   "pass": false
+  }
+ ]
+}
