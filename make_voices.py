@@ -27,6 +27,30 @@ def say(m, text, voice, style):
         response_format={"type": "audio"}, generation_config={"speech_config": [{"voice": voice}]})
     o = it.output_audio; return decode(o.data if hasattr(o, "data") else o["data"])
 PACE = "Brisk, natural everyday pace, no long pauses, every word spoken as a word."
+def say_group(m, jobs):   # one request, at most 2 voices, a long pause between lines so they can be split
+    who = list(dict.fromkeys(j[1] for j in jobs)); assert len(who) == 2, "a group needs exactly 2 voices"
+    if "3.1" in m:
+        t = "\n".join(f"{j[1]}: [{j[2]}] {j[3]} [long pause]" for j in jobs); d = " ".join(f"{w}: {req['cast'][w][1]}" for w in who)
+        r = c.models.generate_content(model=m, contents=f"Read this dialogue aloud. {d} {PACE} Leave a full second of silence between turns.\n\n{t}", config=types.GenerateContentConfig(response_modalities=["AUDIO"],
+            speech_config=types.SpeechConfig(multi_speaker_voice_config=types.MultiSpeakerVoiceConfig(speaker_voice_configs=[types.SpeakerVoiceConfig(speaker=w, voice_config=types.VoiceConfig(
+                prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=req["cast"][w][0]))) for w in who]))))
+        return decode(r.candidates[0].content.parts[0].inline_data.data)
+    it = c.interactions.create(model=m, input=[{"type": "user_input", "content": [{"type": "text", "text": j[3] + (" <long pause>" if j is not jobs[-1] else ""),
+        "annotations": [{"type": "speech_metadata", "speaker": j[1], "style": f"{req['cast'][j[1]][1]} {j[2]} {PACE}"}]} for j in jobs]}],
+        response_format={"type": "audio"}, generation_config={"speech_config": {"speakers": [{"speaker": w, "voice": req["cast"][w][0]} for w in who]}})
+    o = it.output_audio; return decode(o.data if hasattr(o, "data") else o["data"])
+if req.get("groups"):
+    left = []
+    for n, g in enumerate(req["groups"], 1):
+        if (OUT / f"group-{n}.wav").exists() or (only and str(n) not in only): continue
+        for m in MODELS:
+            if m in dead: continue
+            try: a, sr = say_group(m, [j for j in req["lines"] if j[0] in g]); sf.write(OUT / f"group-{n}.wav", a, sr); print("group", n, m, round(len(a) / sr, 2), "s", flush=True); break
+            except Exception as e:
+                print("failed group", n, m, str(e)[:400], flush=True)
+                if "PerDay" in str(e) or "per day" in str(e): dead.add(m)
+        else: left.append(n)
+    sys.exit(f"missing groups: {left}" if left else 0)
 bad = []
 def one(job):
     i, who, style, text = job; f = OUT / f"{i}.wav"; voice, base = req["cast"][who]
