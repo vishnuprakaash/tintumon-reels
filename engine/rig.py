@@ -62,7 +62,7 @@ _h=D['head']('innocent'); _a=_h.index('<path d="M-160,4'); _b=_h.index('<g><',_a
 KHAIR=P('M-160,4 C-194,-70 -180,-165 -104,-202 C-64,-224 -22,-228 4,-218 C6,-256 44,-284 92,-266 C66,-258 54,-240 60,-216 C130,-206 186,-126 160,4 C150,-8 146,-30 142,-58 C132,-74 122,-92 116,-112 C104,-96 90,-88 70,-84 C74,-100 70,-114 60,-128 C36,-98 0,-84 -42,-80 C-30,-94 -28,-108 -34,-122 C-62,-90 -100,-72 -138,-62 C-146,-40 -150,-16 -160,4 Z',D['HR'])+P('M-122,-150 C-96,-184 -60,-196 -28,-194',s=D['HRL'],w=12)+P('M92,-172 C116,-156 130,-134 136,-112',s=D['HRL'],w=10)
 def fc(st,brow=O,extra='',gap=False,over=''):
     e=st['e']; o,w=st.get('m',(0,0)); t=st.get('turn',0)
-    talk=mouth(o,w,gap,smile={'cheeky':1,'laughing':1,'proud':.6,'innocent':.3}.get(e,0)) if st.get('talk') else shut(e,0)
+    talk=mouth(o,w,gap,smile={'cheeky':1,'laughing':1,'proud':.6,'innocent':.3}.get(e,0)) if st.get('talk') else mouth({'cheeky':.45,'laughing':.85}[e],.85,smile=1) if not gap and e in('cheeky','laughing') else shut(e,0)   # the gap tooth is Kunjappi's alone
     return f'<g transform="translate({t*15:.1f},0)">{eyes(e,st.get("blink",0),st.get("look"),brow)}{talk}{extra}{NOSE}{over}</g>'
 def wrap(st,neck,inner): return f'<g transform="translate(0,{st.get("nod",0):.1f}) rotate({st.get("tilt",0):.1f},0,{neck})">{inner}</g>'
 def arms(st,sh,col,pat,**k):
@@ -200,3 +200,66 @@ def courier(st):
     cap=P('M-156,-74 C-160,-196 -70,-226 6,-226 C90,-226 164,-196 156,-74 Q0,-112 -156,-74 Z',C)+P('M-150,-84 Q0,-122 150,-84 L176,-52 Q10,-96 -168,-52 Z',CD)+P('M4,-226 V-112',s=CD,w=6)+f'<circle cx="4" cy="-228" r="10" fill="{CD}" stroke="{O}" stroke-width="5"/>'
     beard=''.join(f'<circle cx="{x}" cy="{y}" r="3.4" fill="#3A2A20" opacity=".55"/>' for x,y in((-30,118),(-10,128),(12,132),(36,130),(58,120),(-48,104),(76,104),(2,142),(26,144)))
     return g+wrap(st,-800,f'<g transform="translate(0,-962)">{headbase(MAN,.3)}{hair}{cap}{fc(st,extra=beard)}</g>')
+
+# ---- DRAFTS 2027-01-01, not for reels until Vishnu approves the look ----
+def band(st,side,col,face=None):   # something worn on the wrist, set across the forearm
+    e,h=st['arms'][side][:2]; l=math.hypot(h[0]-e[0],h[1]-e[1]) or 1; u=((e[0]-h[0])/l,(e[1]-h[1])/l); x,y=h[0]+u[0]*36,h[1]+u[1]*36; r=math.degrees(math.atan2(u[1],u[0]))+90
+    return f'<g transform="translate({x:.1f},{y:.1f}) rotate({r:.1f})">'+P('M-21,-8 H21 V8 H-21 Z',col,w=5)+(f'<circle r="14" fill="{face}" stroke="{O}" stroke-width="5"/>'+P('M0,-7 V0 H5',w=3) if face else '')+'</g>'
+# Kunjappi's best friend: same school, everything neat where his is not. Fringe, two folded plaits with ribbons, watch, two pens
+def friend(st):
+    st={'legs':(0,0),'arms':REST,**st}; g=''; c=uid(); k=uid(); MR,MRD,SH,SHD='#7A2B3F','#5B1D2E','#7CC7B8','#57A495'; BL,BLD='#5B7FD0','#3F5FA8'
+    g+=P('M-118,-530 Q-124,-560 -88,-562 L88,-562 Q124,-560 118,-530 L126,-376 Q126,-354 100,-354 L-100,-354 Q-126,-354 -126,-376 Z',BLD)
+    for s in(-1,1):
+        x=s*42; g+=f'<g transform="translate(0,{-st["legs"][s>0]:.1f})">'+limbs([(f'M{x},-250 L{x+s*4},-50',42)],SK)+P(f'M{x-24+s*4},-136 Q{x+s*4},-128 {x+24+s*4},-136 L{x+22+s*4},-34 L{x-22+s*4},-34 Z','#F6F1E6')+P(f'M{x-23+s*4},-122 Q{x+s*4},-114 {x+23+s*4},-122',s=MR,w=6)
+        g+=P(f'M{x-25+s*2},-44 Q{x+s*6},-26 {x+25+s*6},-44 Q{x+40+s*16},-34 {x+40+s*16},-4 L{x-36+s*16},-4 Q{x-38+s*14},-32 {x-25+s*2},-44 Z','#2D2A38')+P(f'M{x-20+s*5},-36 Q{x+s*6},-48 {x+22+s*5},-36',s='#2D2A38',w=9)+P(f'M{x-32+s*16},-12 h68',s='#F6F1E6',w=5)+'</g>'
+    sk='M-84,-366 L84,-366 L124,-206 L84,-194 L44,-202 L0,-190 L-44,-202 L-84,-194 L-124,-206 Z'
+    g+=P(sk,MR)+P('M-54,-350 L-84,-200 M-26,-350 L-44,-206 M0,-350 V-196 M26,-350 L44,-206 M54,-350 L84,-200',s=MRD,w=5)+P(sk)
+    sh='M-34,-584 L34,-584 Q90,-574 104,-536 L92,-430 L92,-356 Q46,-342 0,-342 Q-46,-342 -92,-356 L-92,-430 L-104,-536 Q-90,-574 -34,-584 Z'
+    g+=f'<clipPath id="{c}"><path d="{sh}"/></clipPath><pattern id="{k}" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M17,0V34M0,17H34" stroke="{SHD}" stroke-width="4" opacity=".7"/></pattern>'
+    g+=P(sh,SH)+f'<g clip-path="url(#{c})"><rect x="-120" y="-600" width="240" height="280" fill="url(#{k})"/><path d="M-120,-600 h44 Q-60,-440 -50,-320 h-80Z" fill="{SHD}" opacity=".5"/><path d="M-120,-600H120V-566Q0,-520 -120,-566Z" fill="{SHD}" opacity=".8"/></g>'+P(sh)
+    g+=limbs([('M0,-590 L0,-570',42)],SKD)+''.join(P(f'M{x},-506 V-470',s=q,w=8) for x,q in((32,'#2F4FA8'),(46,'#D64533')))+P('M24,-486 h34 v32 q-17,12 -34,0 Z',SH,w=5)
+    g+=P('M-8,-540 L10,-540 L18,-420 L2,-400 L-14,-420 Z',MR)+P('M-9,-500 L14,-484 M-12,-456 L17,-440',s='#EFA52F',w=7)+P('M-14,-560 L14,-560 L10,-536 L-10,-536 Z',MR)+P('M-34,-586 L-2,-556 L-32,-530 L-54,-566 Z','#A5DED2')+P('M34,-586 L2,-556 L32,-530 L54,-566 Z','#A5DED2')
+    for s in(-1,1): g+=limbs([(f'M{s*70},-566 Q{s*80},-470 {s*78},-386',17)],BL)
+    g+=arms(st,(96,-530),SH,k)+band(st,1,'#D9657A','#fff')
+    HR,HL=D['HR'],D['HRL']; pl=''
+    for s in(-1,1):   # a plait folded up into a loop, tied with a ribbon beside the ear
+        pl+=limbs([(f'M{s*150},40 Q{s*214},72 {s*206},136 Q{s*196},182 {s*164},170 Q{s*138},154 {s*150},96',32)],HR)+P(f'M{s*178},58 l{s*18},-14 M{s*192},84 l{s*24},-8 M{s*190},112 l{s*28},2 M{s*186},138 l{s*22},14 M{s*166},150 l{s*4},24 M{s*136},124 l{s*22},-4',s=HL,w=6)
+        pl+=f'<g transform="translate({s*158},52) rotate({s*12})">'+P('M0,0 L-42,-24 Q-52,0 -42,24 Z','#D9364F')+P('M0,0 L42,-24 Q52,0 42,24 Z','#D9364F')+'<circle r="12" fill="#D9364F" stroke="'+O+'" stroke-width="6"/></g>'
+    hair=P('M-158,14 C-192,-80 -172,-196 0,-202 C172,-196 192,-80 158,14 C148,-10 144,-34 140,-58 Q122,-84 102,-92 L96,-110 L86,-95 Q40,-104 6,-102 L-2,-120 L-14,-102 Q-52,-102 -86,-93 L-96,-110 L-104,-90 Q-126,-82 -140,-58 C-144,-34 -148,-10 -158,14 Z',HR)+P('M-124,-112 C-100,-154 -60,-172 -22,-176 M58,-172 C96,-160 120,-136 130,-112',s=HL,w=10)
+    lash=P('M-82,-14 l-13,-9 M95,-14 l13,-9',w=6) if st['e']!='laughing' else ''
+    return g+wrap(st,-580,f'<g transform="translate(0,-705)">{headbase(KID,.55)}{hair}{pl}{fc(st,extra=lash)}</g>')
+# the class teacher: cotton saree, bun with a pen stuck in it, oblong glasses, school badge
+def teacher(st):
+    st={'legs':(0,0),'arms':MREST,**st}; g=''; c=uid(); S_,SD,CR,BL='#4E9A63','#37754A','#FBF0D3','#B5512F'
+    for s in(-1,1):
+        x=s*40; g+=f'<g transform="translate(0,{-st["legs"][s>0]:.1f})">'+P(f'M{x-28+s*6},-20 Q{x+s*6},-46 {x+30+s*6},-20 Q{x+38+s*8},-4 {x+28+s*8},-2 L{x-28+s*6},-2 Q{x-38+s*4},-6 {x-28+s*6},-20 Z',SK)+P(f'M{x-32+s*6},-2 H{x+36+s*6}',s='#5A3322',w=9)+'</g>'
+    bl='M-38,-750 L38,-750 Q100,-740 116,-698 L104,-580 L108,-500 H-108 L-104,-580 L-116,-698 Q-100,-740 -38,-750 Z'
+    g+=P(bl,BL)
+    sk='M-106,-520 Q0,-500 106,-520 Q124,-300 134,-44 Q0,-22 -134,-44 Q-124,-300 -106,-520 Z'
+    g+=f'<clipPath id="{c}"><path d="{sk}"/></clipPath>'+P(sk,S_)+f'<g clip-path="url(#{c})"><path d="M-150,-530 h56 Q-80,-280 -92,-20 h-70Z" fill="{SD}" opacity=".5"/><path d="M-150,-92 Q0,-64 150,-92 V0 H-150Z" fill="{CR}"/><path d="M-150,-92 Q0,-64 150,-92 M-150,-74 Q0,-46 150,-74" fill="none" stroke="#C9872B" stroke-width="6"/></g>'+P('M-30,-500 L-42,-76 M0,-498 L-6,-74 M30,-500 L30,-76',s=SD,w=6)+P(sk)
+    g+=limbs([('M0,-756 L0,-734',48)],SKD)+P('M-36,-750 Q0,-700 36,-750',SKD)
+    dr='M-108,-520 L-106,-584 Q-20,-622 44,-752 L96,-740 Q112,-728 116,-700 Q84,-566 -10,-496 Q-60,-500 -108,-520 Z'
+    g+=P(dr,S_)+P('M-104,-572 Q-4,-614 62,-746',s=CR,w=13)+P('M-60,-520 Q40,-580 92,-720',s=SD,w=5)+P(dr)
+    g+=P('M-52,-640 H-8 V-584 H-52 Z','#fff',w=5)+f'<circle cx="-30" cy="-620" r="8" fill="{SK}" stroke="{O}" stroke-width="3"/>'+P('M-44,-598 h28',s='#2F4FA8',w=5)
+    g+=arms(st,(104,-694),BL,None,w=36,sw=60)+band(st,1,'#D9A130')
+    HR,HL=D['HR'],D['HRL']
+    bun=limbs([('M-18,-246 L148,-162',12)],'#4F7FE0')+limbs([('M-18,-246 L2,-236',12)],'#D64533')+f'<circle cx="62" cy="-206" r="52" fill="{HR}" stroke="{O}" stroke-width="{W}"/>'+P('M34,-224 Q62,-248 92,-222 M40,-196 Q62,-216 88,-194',s=HL,w=7)
+    hair=P('M-158,24 C-192,-80 -168,-192 0,-198 C168,-192 192,-80 158,24 C150,-30 134,-92 62,-140 C-30,-120 -128,-70 -158,24 Z',HR)+P('M-116,-98 Q-60,-142 40,-160',s='#BDB8B6',w=10)+P('M-96,-128 Q-50,-158 20,-172 M118,-92 Q100,-130 74,-150',s=HL,w=8)
+    gl=''.join(P(f'M{x-50},-34 H{x+50} Q{x+56},-34 {x+55},-24 L{x+48},30 Q{x+46},40 {x+36},40 H{x-36} Q{x-46},40 {x-48},30 L{x-55},-24 Q{x-56},-34 {x-50},-34 Z','#fff',s='#2A1914',w=8,x='fill-opacity=".14"') for x in(-50,66))+P('M4,-14 Q8,-20 12,-14',w=8)
+    ear=''.join(f'<circle cx="{s*156}" cy="52" r="9" fill="#D9A130" stroke="{O}" stroke-width="4"/>' for s in(-1,1))
+    line=P('M-104,70 q6,12 16,16 M122,70 q-6,12 -16,16',s=SKD,w=5)
+    return g+wrap(st,-745,f'<g transform="translate(0,-876)">{bun}{headbase(KID,.3)}{hair}{ear}{fc(st,extra=line,over=gl)}</g>')
+# the other friend: curly hair, believes everything he hears, green bag and a steel water bottle
+import re as _re
+def buddy(st):
+    st={'legs':(0,0),'arms':REST,**st}; g,k=D['kidbody'](st); DK,DKD='#9A5F38','#7C4828'
+    for u in(limbs([('M120,-390 L226,-590',26)],'#3B4668'),limbs([('M228,-594 L252,-640 Q272,-684 302,-664 Q318,-650 306,-630',12)],'#9A5B2C'),'<circle cx="38" cy="-452" r="7" fill="#2F4FA8"/><circle cx="47" cy="-444" r="3.5" fill="#2F4FA8"/>'): assert u in g; g=g.replace(u,'')
+    g,n=_re.subn(r'<g transform="translate\(-46,[^>]*rotate\(-18\)">.*?</g>','',g); assert n==1
+    tie=P('M-9,-500 L16,-484 M-13,-456 L20,-440',s=D['BG'],w=7); assert tie in g; g=g.replace(tie,'@TIE@').replace('#EFA52F','#6FAE5B').replace('#C97F17','#4C8540').replace('@TIE@',tie)
+    g=P('M122,-470 h44 v96 q0,12 -12,12 h-20 q-12,0 -12,-12 Z','#C9D3DA')+P('M130,-494 h28 v24 h-28 Z','#8E9AA3')+P('M134,-456 v70',s='#fff',w=7)+g
+    g+=arms(st,(98,-530),D['SH'],k)
+    HR,HL=D['HR'],D['HRL']; pts=[(-150,-34,34),(-158,-88,38),(-132,-142,42),(-88,-184,44),(-34,-206,46),(24,-210,46),(80,-190,44),(126,-148,42),(156,-92,38),(150,-36,34),(-108,-108,32),(-56,-128,32),(0,-134,32),(56,-128,32),(108,-108,32)]
+    h=''.join(f'<circle cx="{x}" cy="{y}" r="{r+W}" fill="{O}"/>' for x,y,r in pts)+''.join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{HR}"/>' for x,y,r in pts)+f'<path d="M-130,-110 Q0,-230 130,-110 L96,-110 Q0,-150 -96,-110 Z" fill="{HR}"/>'
+    h+=''.join(P(f'M{x-r*.5:.0f},{y+r*.1:.0f} q{r*.1:.0f},-{r*.6:.0f} {r*.7:.0f},-{r*.55:.0f}',s=HL,w=7) for x,y,r in pts[1:9])
+    g+=wrap(st,-580,f'<g transform="translate(0,-705)">{headbase(KID,.3)}{h}{fc(st)}</g>')
+    return g.replace(SK,DK).replace(SKD,DKD)
