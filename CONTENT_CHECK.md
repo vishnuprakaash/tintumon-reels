@@ -15,6 +15,7 @@
    - **Suppandi:** an order is obeyed word for word, and the careless order is what looks foolish.
    - **Shikari Shambhu:** big talk, small courage. Someone famous for bravery or skill (Achan suits this) is secretly scared or lazy, runs, and becomes the hero by accident. Kunjappi sees the truth and says it last. Visual: chases, hiding, near misses. Animals are never hurt.
    - **Confident silly logic** (the engine of old Sardarji jokes): someone reasons step by step, completely sure, to an absurd answer. Usually Achan, with Kunjappi topping it; if it is Kunjappi, his logic must oddly make sense, so he stays clever. Only the reasoning is funny. Never a Sikh character, turban, accent or the word Sardarji, and never any community as the butt.
+11. **Theme and place:** Kunjappi's life in Kerala, covering all of life over time. Themes: childhood; parenthood; husband, wife and child; friendship; school life; public life (bus, shop, neighbours, offices, weddings, festivals); grandparents and relatives. The competing scripts use at least 2 different themes. No theme twice in a row, and not more than 2 of any 5 reels set only in the living room. When two scripts pass, prefer the theme used least.
 
 ## 2. Comedy score out of 25 (1 to 5 each)
 Surprise, Punch, Freshness, Relatability, Simplicity. **Build only if Surprise, Punch and Relatability are each 4 or more, and the total is 20 or more.**
