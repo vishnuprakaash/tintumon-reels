@@ -201,7 +201,7 @@ def courier(st):
     beard=''.join(f'<circle cx="{x}" cy="{y}" r="3.4" fill="#3A2A20" opacity=".55"/>' for x,y in((-30,118),(-10,128),(12,132),(36,130),(58,120),(-48,104),(76,104),(2,142),(26,144)))
     return g+wrap(st,-800,f'<g transform="translate(0,-962)">{headbase(MAN,.3)}{hair}{cap}{fc(st,extra=beard)}</g>')
 
-# ---- DRAFTS 2027-01-01, not for reels until Vishnu approves the look ----
+# ---- Friends and teacher, approved 2027-01-01: Ammini (friend), Pappan (buddy), Teacher ----
 def band(st,side,col,face=None):   # something worn on the wrist, set across the forearm
     e,h=st['arms'][side][:2]; l=math.hypot(h[0]-e[0],h[1]-e[1]) or 1; u=((e[0]-h[0])/l,(e[1]-h[1])/l); x,y=h[0]+u[0]*36,h[1]+u[1]*36; r=math.degrees(math.atan2(u[1],u[0]))+90
     return f'<g transform="translate({x:.1f},{y:.1f}) rotate({r:.1f})">'+P('M-21,-8 H21 V8 H-21 Z',col,w=5)+(f'<circle r="14" fill="{face}" stroke="{O}" stroke-width="5"/>'+P('M0,-7 V0 H5',w=3) if face else '')+'</g>'
