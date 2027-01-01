@@ -10,6 +10,10 @@
 7. **Logic:** people know only what they could know; objects, places and times make sense.
 8. **Not a repeat:** compared with `reels/joke-log.md`, both the situation and the trick are new.
 9. **Family friendly,** 30 to 60 seconds, everyday spoken Malayalam, no greeting, no "like/share" ask. Banned subjects stay banned. Touchy but allowed ones (couples quarrelling, marks and scolding, money) never twice in a row.
+10. **Style (`in_style`):** the joke clearly runs on at least one of these three engines. We borrow the type of humour only: original jokes, Kunjappi in the lead, and never those characters' names, looks or stories.
+   - **Tintumon:** a cheeky child's answer that makes sense; the adult's own words or home truths come back at them.
+   - **Suppandi:** an order is obeyed word for word, and the careless order is what looks foolish.
+   - **Shikari Shambhu:** big talk, small courage. Someone famous for bravery or skill (Achan suits this) is secretly scared or lazy, runs, and becomes the hero by accident. Kunjappi sees the truth and says it last. Visual: chases, hiding, near misses. Animals are never hurt.
 
 ## 2. Comedy score out of 25 (1 to 5 each)
 Surprise, Punch, Freshness, Relatability, Simplicity. **Build only if Surprise, Punch and Relatability are each 4 or more, and the total is 20 or more.**
