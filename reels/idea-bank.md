@@ -32,6 +32,8 @@ Mother: കുറച്ച് എടുക്കെടാ!
 Kunjappi: വേണ്ട! അമ്മേ, ഇനി മൂന്നാമത് ചോദിക്കരുത്! അതാണ് മര്യാദ!
 
 ## Wanted next
+A confident silly logic idea: none yet.
+
 A Shikari Shambhu type idea: none of our ideas so far uses it. Example direction, not yet a script: Achan boasts he fears nothing, then something small turns up at home.
 
 ## Dropped: don't bring back without a new ending or situation
