@@ -10,21 +10,25 @@ COM = ["surprise", "punch", "freshness", "relatability", "simplicity"]
 GATES = ["clear_punchline", "one_step", "fair_target", "not_stock", "real_observation", "logical", "family_friendly"]
 order = list(cands); random.shuffle(order); names = {f"Script {i+1}": n for i, n in enumerate(order)}
 c = genai.Client(api_key=os.environ["GEMINI_API_KEY"].strip(), http_options=types.HttpOptions(api_version="v1beta", timeout=180_000))
-def ask(p, temp):
+def rows(d, keys):   # the model may wrap the list, or key it by script name
+    if isinstance(d, dict): d = next((v for v in d.values() if isinstance(v, list) and v and isinstance(v[0], dict)), None) or [{"script": k, **(v if isinstance(v, dict) else {"endings": v})} for k, v in d.items()]
+    if {x["script"] for x in d} != set(names) or not all(k in x for x in d for k in keys): raise ValueError("incomplete answer: " + str(d)[:300])
+    return d
+def ask(p, temp, keys):
     for m in ("gemini-flash-lite-latest", "gemini-3-flash-preview"):   # not the daily reel's first-choice model
-        try: return m, json.loads(c.models.generate_content(model=m, contents=p, config=types.GenerateContentConfig(response_mime_type="application/json", temperature=temp)).text)
+        try: return m, rows(json.loads(c.models.generate_content(model=m, contents=p, config=types.GenerateContentConfig(response_mime_type="application/json", temperature=temp)).text), keys)
         except Exception as e: print("failed", m, str(e)[:250])
     sys.exit("no judge available")
 def split(s):   # everything before Kunjappi's last line, and that line
     k = s.rindex("\nKunjappi"); return s[:k], s[k + 1:]
 _, g = ask("You watch Malayalam family comedy reels. Each script below stops just before the boy Kunjappi's last line. For each, write the 3 endings most viewers would expect, most expected first, one short sentence each in English.\n\n" +
-    "\n\n".join(f"### {k}\n{split(cands[n])[0]}" for k, n in names.items()) + "\n\nReturn a JSON list: {script, endings: [3 texts]}", .6)
+    "\n\n".join(f"### {k}\n{split(cands[n])[0]}" for k, n in names.items()) + "\n\nReturn a JSON list: {script (exactly as in its heading, such as \"Script 1\"), endings: [3 texts]}", .6, ["endings"])
 ends = {x["script"]: x["endings"] for x in g}
 p = "You are a strict comedy editor for Malayalam Instagram Reels made for families in Kerala. Judge each script by this standard. Be harsh: most scripts should fail.\n\n" + Path("CONTENT_CHECK.md").read_text(encoding="utf-8").split("## 4.")[0]
 p += "\n\n## Topics already used\n" + Path("reels/joke-log.md").read_text(encoding="utf-8") + "\n(A script that is itself one of these is being re-checked; do not fail it for that.)"
 p += "\n\n" + "\n\n".join(f"### {k}\n{cands[n]}\nEndings viewers guessed before seeing the last line: {json.dumps(ends.get(k, []), ensure_ascii=False)}" for k, n in names.items())
-p += "\n\nReturn a JSON list, one item per script: {script, real_ending: short English meaning of the last line, guessed: true if the real ending is essentially one of the guessed endings, gates: {" + ", ".join(f"{x}: true/false" for x in GATES) + "}, gate_reason: text, comedy: {" + ", ".join(COM) + "} (1 to 5), viral: {" + ", ".join(V) + "} (1 to 10), same_joke_known_as: text or null (only the same joke with the same ending), malayalam_fixes: [{line, better}], weakest: text, improve: text}"
-m, out = ask(p, .2)
+p += "\n\nReturn a JSON list, one item per script: {script (exactly as in its heading), real_ending: short English meaning of the last line, guessed: true if the real ending is essentially one of the guessed endings, gates: {" + ", ".join(f"{x}: true/false" for x in GATES) + "}, gate_reason: text, comedy: {" + ", ".join(COM) + "} (1 to 5), viral: {" + ", ".join(V) + "} (1 to 10), same_joke_known_as: text or null (only the same joke with the same ending), malayalam_fixes: [{line, better}], weakest: text, improve: text}"
+m, out = ask(p, .2, ["guessed", "gates", "comedy", "viral"])
 for o in out:
     k = o["script"]; o["script"] = names.get(k, k); o["guesses"] = ends.get(k, []); s, v = o["comedy"], o["viral"]
     o["comedy_total"] = sum(s[x] for x in COM); o["viral_total"] = round(sum(V[x] * v[x] for x in V) / sum(V.values()), 2); why = []
