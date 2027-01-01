@@ -7,7 +7,7 @@ R = Path("reels") / Path(os.environ["REEL"]).name
 cands = json.load(open(R / "candidates.json", encoding="utf-8"))
 V = {"hook": 2, "laughs": 2, "shareable": 3, "talk_starter": 2, "visual": 1}
 COM = ["surprise", "punch", "freshness", "relatability", "simplicity"]
-GATES = ["clear_punchline", "one_step", "fair_target", "not_stock", "real_observation", "logical", "family_friendly"]
+GATES = ["in_style", "clear_punchline", "one_step", "fair_target", "not_stock", "real_observation", "logical", "family_friendly"]
 order = list(cands); random.shuffle(order); names = {f"Script {i+1}": n for i, n in enumerate(order)}
 c = genai.Client(api_key=os.environ["GEMINI_API_KEY"].strip(), http_options=types.HttpOptions(api_version="v1beta", timeout=180_000))
 def rows(d, keys):   # the model may wrap the list, or key it by script name
