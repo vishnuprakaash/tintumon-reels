@@ -1,0 +1,60 @@
+{
+ "cast": {
+  "T": [
+   "Leda",
+   "A cheeky, quick-witted eight-year-old Malayali schoolboy, small bright high-pitched child's voice throughout, everyday spoken Kerala Malayalam, playful and lively."
+  ],
+  "A": [
+   "Orus",
+   "A Malayali father in his forties, deep adult male voice, everyday spoken Kerala Malayalam, comic, full of himself, expressive."
+  ],
+  "N": [
+   "Aoede",
+   "A friendly Malayali clinic nurse in her late twenties, bright clear female voice, everyday spoken Kerala Malayalam, cheerful and brisk."
+  ]
+ },
+ "lines": [
+  [
+   "01",
+   "A",
+   "Booming, proud and comforting, showing off so the whole room hears; the ant part light and dismissive.",
+   "പേടിക്കണ്ട മോനേ! ഇൻജക്ഷൻ എന്ന് വെച്ചാൽ ഒരു ഉറുമ്പ് കടിക്കുന്ന പോലെയേ ഉള്ളൂ!"
+  ],
+  [
+   "02",
+   "T",
+   "Pleasantly surprised and completely relaxed, cheerful.",
+   "ശരിയാ അച്ഛാ! ഉറുമ്പ് തന്നെ!"
+  ],
+  [
+   "03",
+   "N",
+   "Warm praise to a child, then a sweet, cheerful and slightly menacing turn to the father.",
+   "മോൻ മിടുക്കൻ! ഇനി അച്ഛൻ!"
+  ],
+  [
+   "04",
+   "A",
+   "Sudden panic, voice cracking, stammering while inventing an excuse, then rushing off.",
+   "ഞാനോ?! എനിക്ക്... എനിക്കൊരു അത്യാവശ്യ ഫോൺ!"
+  ],
+  [
+   "05",
+   "N",
+   "Out of breath after a chase, hands on hips, teasing and amazed.",
+   "ഇത്ര വലിയ ആളായിട്ട് ഇൻജക്ഷൻ പേടിയാണോ?"
+  ],
+  [
+   "06",
+   "A",
+   "Fake bravery with a trembling voice, offended, far too quick.",
+   "ഏയ്! എനിക്കോ? ഇൻജക്ഷൻ പേടിയോ? ഒട്ടുമില്ല!"
+  ],
+  [
+   "07",
+   "T",
+   "Kind, sincere and helpful, defending his father to the nurse; the last sentence like sharing an innocent secret.",
+   "സത്യമാ സിസ്റ്ററേ! അച്ഛന് ഇൻജക്ഷൻ പേടിയില്ല. ഉറുമ്പിനെയാ പേടി!"
+  ]
+ ]
+}
