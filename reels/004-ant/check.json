@@ -1,0 +1,162 @@
+{
+ "judge": "gemini-3-flash-preview",
+ "results": [
+  {
+   "script": "ant",
+   "real_ending": "Kunjappi uses the father's own 'ant bite' metaphor to explain why the father is terrified and hiding.",
+   "gates": {
+    "in_style": true,
+    "clear_punchline": true,
+    "one_step": true,
+    "fair_target": true,
+    "not_stock": true,
+    "real_observation": true,
+    "logical": true,
+    "family_friendly": true
+   },
+   "gate_reason": "Passes all gates. It perfectly uses the Shikari Shambhu engine (big talk, small courage). The theme (clinic) is a fresh departure from the living room, and the punchline is a clever callback to the father's own words.",
+   "comedy": {
+    "surprise": 5,
+    "punch": 5,
+    "freshness": 4,
+    "relatability": 5,
+    "simplicity": 5
+   },
+   "viral": {
+    "hook": 9,
+    "laughs": 9,
+    "shareable": 9,
+    "talk_starter": 8,
+    "visual": 9
+   },
+   "same_joke_known_as": null,
+   "malayalam_fixes": [
+    {
+     "line": "ഇൻജക്ഷൻ എന്ന് പറഞ്ഞാ ഒരു ഉറുമ്പ് കടിക്കുന്ന പോലെയേ ഉള്ളൂ!",
+     "better": "ഇൻജക്ഷൻ എന്ന് വെച്ചാൽ ഒരു ഉറുമ്പ് കടിക്കുന്ന പോലെയേ ഉള്ളൂ!"
+    }
+   ],
+   "weakest": "The visual of the father on top of a cupboard might be hard to film safely/realistically in a real clinic.",
+   "improve": "Ensure the nurse's chase is fast-paced to build the 'Shikari Shambhu' energy before the final reveal.",
+   "guesses": [
+    "പിന്നെ അച്ഛന് പേടിയില്ല, ആറാം ക്ലാസ്സിലെ വാക്സിൻ എടുത്തപ്പോഴും അച്ഛൻ കട്ടിലടിച്ച് പൊളിച്ചതാ!",
+    "അല്ല, അച്ഛന് ഇൻജക്ഷനല്ല പേടി, ഈ ചേച്ചിമാരെയാണ് വലിയ കാര്യമായ പേടി!",
+    "അച്ഛൻ പേടിച്ചോണ്ടല്ല, ആ കബോർഡിന്റെ മേലെ പൊടി പിടിച്ചിട്ടുണ്ടോ എന്ന് നോക്കാൻ കയറിയതാ!"
+   ],
+   "guessed": false,
+   "guess_why": "None of the guesses match Kunjappi's actual punchline where he tells the nurse that his father is not afraid of the injection, but of ants.",
+   "comedy_total": 24,
+   "viral_total": 8.8,
+   "fails": [],
+   "pass": true
+  },
+  {
+   "script": "teashop",
+   "real_ending": "Kunjappi measures the remaining distance to the destination in units of tea glasses.",
+   "gates": {
+    "in_style": true,
+    "clear_punchline": true,
+    "one_step": true,
+    "fair_target": true,
+    "not_stock": true,
+    "real_observation": true,
+    "logical": true,
+    "family_friendly": true
+   },
+   "gate_reason": "Passes idea gates, but fails the Viral Rating threshold. The average viral score is 7.8, which is below the required 8.0. The visual of the tea man is good, but the 'branch' logic is a bit predictable for a Malayali audience.",
+   "comedy": {
+    "surprise": 3,
+    "punch": 4,
+    "freshness": 3,
+    "relatability": 5,
+    "simplicity": 4
+   },
+   "viral": {
+    "hook": 8,
+    "laughs": 8,
+    "shareable": 8,
+    "talk_starter": 8,
+    "visual": 7
+   },
+   "same_joke_known_as": null,
+   "malayalam_fixes": [
+    {
+     "line": "നല്ല ചായക്കട ആണെങ്കിൽ ബ്രാഞ്ച് കാണും!",
+     "better": "നല്ല ചായക്കടയാണെങ്കിൽ ഇതിന് വേറെയും ബ്രാഞ്ചുകൾ കാണും!"
+    }
+   ],
+   "weakest": "The 'branch' reasoning is a common trope in Malayalam cinema (e.g., similar to jokes in 'Vellimoonga' or 'CID Moosa').",
+   "improve": "Make the tea man's reaction more specific. Instead of just tea, he could offer a 'loyalty discount' for the fourth round.",
+   "guesses": [
+    "അല്ല അച്ഛാ, ഈ ഒരേ ചായക്കട മൂന്നാം തവണയാ നമ്മൾ ഈ വട്ടത്തിൽ കറങ്ങുന്നത്!",
+    "അല്ല അച്ഛാ, ഇനിയിപ്പോ ഈ ചേട്ടൻ നമ്മളെ പിന്തുടരുന്നതാണോ?",
+    "അച്ഛൻ പറഞ്ഞത് സത്യമാ, ഇതിന്റെ ഫ്രാഞ്ചൈസി നമ്മൾ തന്നെ വാങ്ങിയാലോ?"
+   ],
+   "guessed": false,
+   "guess_why": "None of the guesses match Kunjappi's actual punchline where he asks how many 'glasses of tea away' grandmother's house is.",
+   "comedy_total": 19,
+   "viral_total": 7.9,
+   "fails": [
+    "surprise 3",
+    "comedy 19/25",
+    "viral 7.9, lowest 7"
+   ],
+   "pass": false
+  },
+  {
+   "script": "hundred",
+   "real_ending": "Kunjappi sings to help the teacher reach the 100-time count she exaggerated about.",
+   "gates": {
+    "in_style": true,
+    "clear_punchline": true,
+    "one_step": true,
+    "fair_target": true,
+    "not_stock": false,
+    "real_observation": true,
+    "logical": true,
+    "family_friendly": true
+   },
+   "gate_reason": "Fails the 'No stock jokes' gate. This is a very old Tintumon joke from the early SMS/WhatsApp era. Even though the setting is relatable, the core trick is a known forward.",
+   "comedy": {
+    "surprise": 2,
+    "punch": 3,
+    "freshness": 1,
+    "relatability": 4,
+    "simplicity": 5
+   },
+   "viral": {
+    "hook": 6,
+    "laughs": 5,
+    "shareable": 4,
+    "talk_starter": 5,
+    "visual": 4
+   },
+   "same_joke_known_as": "Tintumon and the counting teacher",
+   "malayalam_fixes": [
+    {
+     "line": "മിണ്ടരുതെന്ന് നൂറു തവണ പറഞ്ഞിട്ടുണ്ട് ഞാൻ!",
+     "better": "മിണ്ടരുതെന്ന് നൂറു വട്ടം പറഞ്ഞിട്ടുണ്ട് ഞാൻ!"
+    }
+   ],
+   "weakest": "Freshness. Every Malayali has heard a variation of the 'counting the teacher's words' joke.",
+   "improve": "Change the object being counted to something more modern or specific to a Malayali classroom, like the number of times a teacher says 'Is it clear?'",
+   "guesses": [
+    "അത് ടീച്ചർക്ക് കൊടിക്കാൻ പാട്ട് വെച്ചതാ ടീച്ചർ!",
+    "അല്ല ടീച്ചർ, അടുത്തത് മുപ്പത്തിയൊന്ന് എന്ന് പാടിയതാ!",
+    "ടീച്ചറുടെ കയ്യിലിരിപ്പ് കണ്ടിട്ട് എനിക്ക് പാട്ട് പാടാൻ തോന്നിപ്പോയി!"
+   ],
+   "guessed": false,
+   "guess_why": "None of the guesses match Kunjappi's actual punchline where he claims he is helping the teacher complete the count of one hundred.",
+   "comedy_total": 15,
+   "viral_total": 4.8,
+   "fails": [
+    "not_stock",
+    "surprise 2",
+    "punch 3",
+    "comedy 15/25",
+    "viral 4.8, lowest 4"
+   ],
+   "pass": false
+  }
+ ]
+}

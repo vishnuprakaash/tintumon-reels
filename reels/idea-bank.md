@@ -32,11 +32,11 @@ Mother: കുറച്ച് എടുക്കെടാ!
 Kunjappi: വേണ്ട! അമ്മേ, ഇനി മൂന്നാമത് ചോദിക്കരുത്! അതാണ് മര്യാദ!
 
 ## Wanted next
-Themes not used yet: friendship, school life (in a classroom), public life, childhood play, grandparents and relatives.
+Themes not used yet: friendship, school life (in a classroom), childhood play, grandparents and relatives.
 
 A confident silly logic idea: none yet.
 
-A Shikari Shambhu type idea: none of our ideas so far uses it. Example direction, not yet a script: Achan boasts he fears nothing, then something small turns up at home.
+A Shikari Shambhu type idea: reel 004 used the first one (injection and ants).
 
 ## Dropped: don't bring back without a new ending or situation
 | Idea | Why |
@@ -49,3 +49,4 @@ A Shikari Shambhu type idea: none of our ideas so far uses it. Example direction
 | Dry umbrella | Guessed, 17/25 |
 | Names on the board | Guessed, 17/25, stock classroom joke |
 | Answer only what's asked (price tag) | Guessed, 16/25 |
+| Teacher's hundred times | 15/25, judged a known counting joke |
