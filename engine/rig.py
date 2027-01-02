@@ -263,3 +263,19 @@ def buddy(st):
     h+=''.join(P(f'M{x-r*.5:.0f},{y+r*.1:.0f} q{r*.1:.0f},-{r*.6:.0f} {r*.7:.0f},-{r*.55:.0f}',s=HL,w=7) for x,y,r in pts[1:9])
     g+=wrap(st,-580,f'<g transform="translate(0,-705)">{headbase(KID,.3)}{h}{fc(st)}</g>')
     return g.replace(SK,DK).replace(SKD,DKD)
+
+# ---- clinic nurse (2027-01-02): white tunic with teal trim, badge, top bun with a teal band. No cross emblem ----
+def nurse(st):
+    st={'legs':(0,0),'arms':MREST,**st}; g=''; c=uid(); V,VD,TL='#FBFBF8','#CFDCE2','#2F9C95'
+    for s in(-1,1):
+        x=s*44; g+=f'<g transform="translate(0,{-st["legs"][s>0]:.1f})">'+limbs([(f'M{x},-330 L{x+s*4},-50',60)],'#8CC9D6')+P(f'M{x-28+s*4},-50 Q{x+s*6},-34 {x+30+s*4},-50 Q{x+44+s*14},-36 {x+42+s*14},-4 L{x-38+s*14},-4 Q{x-40+s*12},-34 {x-28+s*4},-50 Z','#F6F1E6')+'</g>'
+    b='M-38,-750 L38,-750 Q100,-740 118,-698 L102,-560 Q108,-400 126,-250 Q0,-226 -126,-250 Q-108,-400 -102,-560 L-118,-698 Q-100,-740 -38,-750 Z'
+    g+=f'<clipPath id="{c}"><path d="{b}"/></clipPath>'+P(b,V)+f'<g clip-path="url(#{c})"><path d="M-150,-760 h54 Q-72,-500 -84,-220 h-70Z" fill="{VD}" opacity=".7"/><path d="M-150,-284 Q0,-258 150,-284 V-200 H-150Z" fill="{TL}"/></g>'+P('M0,-690 V-250',s=VD,w=6)+''.join(f'<circle cx="0" cy="{y}" r="6" fill="{TL}" stroke="{O}" stroke-width="3"/>' for y in(-660,-590,-520))+P(b)
+    g+=P('M26,-420 h60 v66 q-30,12 -60,0 Z',V,w=5)+P('M26,-404 h60',s=TL,w=8)+P('M30,-652 h54 v36 h-54 Z',TL,w=5)+P('M42,-634 h30',s='#fff',w=6)
+    g+=limbs([('M0,-756 L0,-734',48)],SKD)+P('M-34,-750 Q0,-704 34,-750',SKD)+P('M-44,-750 L-4,-694 L-46,-676 L-72,-724 Z',TL)+P('M44,-750 L4,-694 L46,-676 L72,-724 Z',TL)
+    g+=arms(st,(104,-694),V,None,w=36,sw=60); HR,HL=D['HR'],D['HRL']
+    bun=f'<circle cx="8" cy="-226" r="58" fill="{HR}" stroke="{O}" stroke-width="{W}"/>'+P('M-24,-244 Q6,-274 38,-246 M-20,-220 Q8,-244 36,-218',s=HL,w=7)+P('M-46,-194 Q8,-170 62,-194',s=TL,w=17)
+    hair=P('M-158,20 C-190,-80 -168,-192 0,-198 C168,-192 190,-80 158,20 C150,-34 132,-88 96,-118 C30,-96 -60,-104 -98,-124 C-132,-92 -150,-38 -158,20 Z',HR)+P('M-122,-104 Q-88,-148 -26,-168 M122,-104 Q92,-144 38,-166',s=HL,w=9)
+    ear=''.join(f'<circle cx="{s*156}" cy="52" r="8" fill="#fff" stroke="{O}" stroke-width="4"/>' for s in(-1,1))
+    lash=''.join(P(q,w=6) for q in('M-82,-14 l-14,-10 M-86,2 l-15,-4','M95,-14 l14,-10 M99,2 l15,-4')) if st['e']!='laughing' else ''
+    return g+wrap(st,-745,f'<g transform="translate(0,-876)">{bun}{headbase(KID,.5)}{hair}{ear}{fc(st,extra=lash)}</g>')

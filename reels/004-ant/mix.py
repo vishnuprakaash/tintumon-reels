@@ -1,0 +1,20 @@
+from scene import *; from sound import *
+m=Mix(END); m.voices(K,{"03":1.05}); m.music([(E['01']+.3,POKE+.5),(BIG-.1,C['04'][1][0]),(PL-.05,PL+1.2),(PL+1.2,S['05']-.1),(LAST-.1,ANT+.1)],END-1.0)
+for c in(C['01'][2][0]-.05,S['03']-.08,S['05']-.08,S['06']-.08,S['07']-.08): m.f(whoosh(),c-.1,.16)
+m.f(popx(700),C['01'][2][0]+.1,.35)
+for j in range(6): m.f(tick(1500+90*(j%2)),C['01'][2][0]+.3+j*.13,.16)
+for j in range(3): m.f(tick(700),E['01']+.35+j*.3,.35)
+m.f(popx(900),POKE,.55); m.f(chime(1568,.5),POKE+.03,.14); m.f(boing(),POKE+.5,.26)
+m.f(chime(1046,.8),S['03']-.05,.18); m.f(thud(),BIG-.04,1.2); m.f(chime(2093,.9),BIG+.25,.22); m.f(boing(120),E['03']+.15,.25)
+for j in range(2): m.f(chime(1318,.25),C['04'][1][0]-.05+j*.16,.2)
+m.f(whoosh(),RUN,.5); m.f(whoosh(),R2+.05,.45)
+k=RUN
+while k<PL-.25: m.f(step(),k,.6); m.f(step(),k+.07,.35); k+=.145
+m.f(boing(230),PL,.22)
+for j in range(4): m.f(step(),PL+.25+j*.2,.45)
+m.f(boing(),PL+1.15,.28); m.f(whoosh(),PL+1.5,.4)
+m.f(noise(.5,200,1800,lambda u:np.exp(-u*4)),UP-.12,.9); m.f(thud(),UP,1.5); m.f(thud(),UP+.2,.9)
+for j in range(5): m.f(tick(2300),UP+.5+j*.09,.14)
+m.f(boing(),E['07']+.08,.25)
+for j in range(6): m.f(tick(1700+120*(j%2)),ANT+j*.15,.2)
+m.f(boing(260),ANT+.95,.3); m.sting(ANT+1.05); m.save()

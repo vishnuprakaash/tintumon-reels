@@ -58,7 +58,7 @@ class Talk:
                 o,w=s.ENV[i]; f=min(len(o)-1,int((t-s.S[i])*FPS)); return {'talk':1,'m':(float(o[f]),float(w[f]))}
         return {}
 def nod(st): return -7*st['m'][0] if st.get('talk') else 0
-COL={'T':'#FFE14D','A':'#FFFFFF','G':'#FFC2D4','M':'#FFB3E0','D':'#A8F0E0'}
+COL={'T':'#FFE14D','A':'#FFFFFF','G':'#FFC2D4','M':'#FFB3E0','D':'#A8F0E0','N':'#A9E8FF'}
 def caption(cap,t,y=1560):
     for a,b,q,w in cap:
         if a<=t<b:
